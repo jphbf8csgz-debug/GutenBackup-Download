@@ -1,0 +1,92 @@
+﻿GutenBackup – Lizenzen
+=================
+
+GutenBackup enthält die folgenden Bausteine Dritter.
+
+
+FFmpeg 9.0.2
+------------
+Diese Software verwendet Bibliotheken und Programme des FFmpeg-Projekts
+(https://ffmpeg.org) unter der GNU Lesser General Public License,
+Version 2.1 oder neuer. FFmpeg ist Eigentum seiner Autoren; GutenBackup erhebt
+keinen Anspruch daran.
+
+FFmpeg wurde unverändert und ohne GPL-Bestandteile übersetzt. Die
+Bibliotheken liegen einzeln in GutenBackup.app/Contents/Frameworks und dürfen
+durch eigene, kompatible Versionen ersetzt werden. Für diesen Zweck ist
+auch Reverse Engineering zur Fehlersuche erlaubt.
+
+Im Ordner „FFmpeg“ neben dieser Datei liegen:
+  COPYING.LGPLv2.1     vollständiger Lizenztext
+  LICENSE.md, CREDITS  Lizenzübersicht und Autoren
+  source/              vollständiger Quellcode
+  build_ffmpeg.sh      Build-Skript
+  CONFIGURE.txt        Build-Optionen
+
+FFmpeg is free software and comes with ABSOLUTELY NO WARRANTY.
+
+This software is based in part on the work of the Independent JPEG Group.
+
+
+xxHash
+------
+Copyright (C) 2012-2023 Yann Collet
+
+BSD 2-Clause License (https://www.opensource.org/licenses/bsd-license.php)
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+     copyright notice, this list of conditions and the following disclaimer
+     in the documentation and/or other materials provided with the
+     distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+OpenColorIO 2.6.0
+-----------------
+Copyright Contributors to the OpenColorIO Project
+(https://opencolorio.org), BSD 3-Clause License. OpenColorIO rechnet
+Log-Material um. Es wurde unverändert übersetzt.
+
+Im Ordner „OpenColorIO“ neben dieser Datei liegen der vollständige
+Lizenztext und die Lizenzen der darin verwendeten Bausteine Dritter
+(expat, Imath, minizip-ng, pystring, sse2neon, yaml-cpp, zlib).
+
+
+Blackmagic RAW 6.1
+------------------
+GutenBackup enthält die unveränderte API-Bibliothek aus dem Blackmagic RAW SDK.
+Copyright 2026 Blackmagic Design. Alle Rechte vorbehalten. Sie darf nur
+zusammen mit GutenBackup genutzt und nicht verändert, dekompiliert oder
+zurückentwickelt werden. Sie wird ohne jede Gewährleistung bereitgestellt.
+
+Die Lizenzen der darin verwendeten Bausteine Dritter stehen im Ordner
+„Blackmagic RAW“ neben dieser Datei.
+
+
+Nicht enthaltene Programme
+--------------------------
+Das ARRI Reference Tool wird nicht mitgeliefert. GutenBackup nutzt es nur, wenn es
+auf diesem Mac installiert ist; es gilt die Lizenz des Herstellers.
+
+
+Marken
+------
+Alle genannten Produkt- und Firmennamen gehören ihren jeweiligen Inhabern und
+dienen nur der Beschreibung. GutenBackup steht in keiner Verbindung zu ihnen.

@@ -1,0 +1,18 @@
+--prefix=/opt/ffmpeg-lgpl
+--install-name-dir=@rpath
+--arch=arm64
+--cc=clang
+--extra-cflags=-mmacosx-version-min=15.0
+--extra-ldflags=-mmacosx-version-min=15.0 -Wl,-headerpad_max_install_names
+--enable-shared
+--disable-static
+--enable-pthreads
+--disable-autodetect
+--enable-zlib
+--enable-videotoolbox
+--enable-audiotoolbox
+--disable-network
+--disable-ffplay
+--disable-doc
+--disable-debug
+--disable-encoder=prores,prores_aw,prores_ks
