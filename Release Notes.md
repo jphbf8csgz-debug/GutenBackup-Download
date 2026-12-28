@@ -10,7 +10,6 @@ SHA-256 der DMG:
 - **Neue Projekte:** GoPro-Karten landen von Haus aus in der Ordnerstruktur des Projekts, nicht mehr in einem eigenen GoPro-Ordner.
 - **Laufende Projekte:** Es ändert sich nichts an vorhandenen Ordnern. Liegen schon GoPro-Karten in einem Projekt, geht es dort weiter.
 - **Töne:** Die App gibt keine Signaltöne mehr aus. Schau nach einer Kopie also auf die Anzeige.
-
 - **Anleitung:** Zum ersten Mal gibt es eine Anleitung als PDF, von der ersten Karte bis zum abgeschlossenen Drehtag.
 
 ## Neu
