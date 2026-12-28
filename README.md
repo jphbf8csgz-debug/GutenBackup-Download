@@ -40,6 +40,14 @@ Ob deine Datei vollständig ist, zeigt die Prüfsumme in den Release Notes:
 shasum -a 256 ~/Downloads/GutenBackup-1.23.2.dmg
 ```
 
+## Nutzungsbedingungen
+
+- Du darfst GutenBackup kostenlos nutzen, privat und beruflich.
+- Du darfst die DMG unverändert und kostenlos weitergeben, zusammen mit den Lizenztexten darin.
+- Verkaufen oder verändert weitergeben darfst du die App nicht.
+
+Für die Bausteine Dritter gelten ihre eigenen Lizenzen, sie gehen diesen Bedingungen vor. Die FFmpeg-Bibliotheken darfst du austauschen und die App dafür zurückentwickeln, um Fehler bei eigenen Änderungen daran zu suchen.
+
 ## Haftung
 
 GutenBackup wird ohne jede Gewährleistung bereitgestellt. Soweit gesetzlich zulässig, wird keine Haftung für verlorenes oder beschädigtes Material, Produktionsausfälle oder andere Schäden übernommen. Halte immer mindestens zwei geprüfte Kopien auf getrennten Laufwerken, bevor du eine Karte löschst.
