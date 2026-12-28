@@ -8,10 +8,14 @@ GutenBackup sichert Kameramaterial am Mac: Karten auf mehrere Laufwerke kopieren
 
 Die aktuelle Version liegt unter [Releases](../../releases). Lade dort die Datei `GutenBackup-….dmg`.
 
+Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht in der [Anleitung (PDF)](GutenBackup-1.24.0-Anleitung.pdf).
+
 ## Was die App kann
 
 - Eine Karte in einem Durchgang auf mehrere Ziele kopieren und jede Kopie zurücklesen und vergleichen (xxHash, SHA-256, MD5 und weitere)
 - MHL-Dateien schreiben und vorhandene Ordner damit prüfen
+- GoPro-Karten nach Kamera und Nummer benennen und in die Ordner des Projekts legen
+- Ordnerstrukturen als Vorlage sichern und in neuen Projekten laden
 - Anzeigen, welche Clips auf welchem Laufwerk liegen und was noch fehlt
 - Shuttles aufs NAS abgleichen und den Drehtag abschließen
 - Proxies und Dailies erzeugen, auf Wunsch mit LUT und Burn-ins
@@ -37,7 +41,7 @@ Was noch nicht geht oder ungeprüft ist, steht in den [Release Notes](Release%20
 Ob deine Datei vollständig ist, zeigt die Prüfsumme in den Release Notes:
 
 ```
-shasum -a 256 ~/Downloads/GutenBackup-1.23.2.dmg
+shasum -a 256 ~/Downloads/GutenBackup-1.24.0.dmg
 ```
 
 ## Nutzungsbedingungen
@@ -60,7 +64,7 @@ Der Quellcode von GutenBackup ist nicht Teil dieses Repositorys. Die App enthäl
 - **Quellcode von FFmpeg:** `ffmpeg-9.0.2.tar.xz` liegt bei jedem Release neben der DMG und zusätzlich in der App unter `Contents/Resources/Lizenzen/FFmpeg/source`. FFmpeg ist unverändert übersetzt. [Build-Skript](Lizenzen/FFmpeg/build_ffmpeg.sh) und [Optionen](Lizenzen/FFmpeg/CONFIGURE.txt) liegen bei.
 - Die FFmpeg-Bibliotheken liegen einzeln in `GutenBackup.app/Contents/Frameworks` und dürfen durch eigene, kompatible Versionen ersetzt werden.
 
-Alle genannten Produkt- und Firmennamen gehören ihren Inhabern. GutenBackup steht in keiner Verbindung zu ihnen.
+Alle genannten Produkt- und Firmennamen gehören ihren Inhabern. GutenBackup steht in keiner Verbindung zu ihnen. GoPro ist eine Marke der GoPro, Inc. GutenBackup ist kein Produkt von GoPro, Inc. und wird von ihr weder unterstützt noch geprüft.
 
 ## Unterstützen
 

@@ -1,30 +1,91 @@
-# GutenBackup 1.23.2 (Beta)
+# GutenBackup 1.24.0 (Beta)
 
-Build 70. Erste Version in diesem Repository. Die App ist eine Beta, siehe „Noch offen“.
+Build 71. GoPro-Karten liegen jetzt bei den anderen Kameras, eigene Ordnerstrukturen lassen sich als Vorlage sichern, und zwei Fehler sind behoben. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
 
 SHA-256 der DMG:
-`42d73dbb80fcdf033cf61dff0667fbd9af5bf0599f374a0b994e7f668ca641e7`
+`ed62d9d68a03482a0daadde6392a2ce97ab2ceda76d1de237b19a6f168dbc2d0`
+
+## Das Wichtigste zuerst
+
+- **Neue Projekte:** GoPro-Karten landen von Haus aus in der Ordnerstruktur des Projekts, nicht mehr in einem eigenen GoPro-Ordner.
+- **Laufende Projekte:** Es ändert sich nichts an vorhandenen Ordnern. Liegen schon GoPro-Karten in einem Projekt, geht es dort weiter.
+- **Töne:** Die App gibt keine Signaltöne mehr aus. Schau nach einer Kopie also auf die Anzeige.
+
+- **Anleitung:** Zum ersten Mal gibt es eine Anleitung als PDF, von der ersten Karte bis zum abgeschlossenen Drehtag.
+
+## Neu
+
+### GoPro-Karten in der Projektstruktur
+
+Bisher bekam jede GoPro-Karte einen eigenen Ordner nach Aufnahmedatum. Jetzt liegt sie dort, wo auch die anderen Kameras des Projekts liegen, auf jedem Laufwerk nach dessen Struktur.
+
+| | Ordner |
+|---|---|
+| Bisher | `01_Video/GoPro/2026-10-30/A001` |
+| Jetzt, zum Beispiel | `01_Video/DT01/Strand_01/Boot` |
+
+- Die Clip-Namen bleiben, wie sie waren, zum Beispiel `A001_C001_301026`. Das Aufnahmedatum steht nur noch dort. Steht ein Tag im Ordner, ist es wie bei den anderen Kameras der Drehtag oder Kopiertag.
+- Legst du Ordner nach Roll an, heißt die Roll einer GoPro dort `GoPro_A001`. So teilt sie sich nie einen Ordner mit Kamera A.
+- Kopierst du dieselbe Karte an einem späteren Tag noch einmal, bleibt es bei Ordner und Nummern der ersten Kopie.
+- Wenn du lieber beim eigenen GoPro-Ordner bleibst: „Projekteinstellungen“ → „Ordner & Namen“ → „GoPro-Karten: Ordner“. Nach der ersten Kopie ist die Wahl fest.
+- Hast du die GoPro-Ordner früher selbst angepasst, bleibt deine Einstellung.
+
+### GoPro-Seite in den Projekteinstellungen
+
+Das Fenster „GoPro Multi-Cam Ingest“ gibt es nicht mehr. Alles daraus steht im Tab „GoPro“ der Projekteinstellungen, der sich auch mit ⇧⌘G öffnet.
+
+- Je Projekt gelten die Wahl der Ordner und die eigenen Tokens.
+- Für alle Projekte gelten weiter Kamera-IDs, Clip-Namen, Zähler, Presets und die Automatik beim Einstecken.
+- Auch in einem gesperrten Projekt kannst du Karten zuordnen und in die Queue legen.
+
+### Ordner-Vorlagen
+
+Unter „Ordner & Namen“ gibt es den Knopf „Vorlagen“. Damit sicherst du eine fertig eingerichtete Ordnerstruktur und lädst sie im nächsten Projekt.
+
+- Gesichert werden die Projektordner mit Reihenfolge und Nummerierung, die Unterordner für Kamera und Ton, die Ablage der Proxies und eigene Tokens, die in den Ordnern vorkommen.
+- Clip-Namen, Projektname, Kunde, Ziele, Kameras und Abläufe bleiben unberührt.
+- Laden geht nur vor der ersten Kopie, damit eine laufende Struktur nicht durcheinandergerät. Sichern geht immer.
+- Auf deinen Laufwerken wird dabei nichts angelegt, umbenannt oder verschoben.
+- Die vier fertigen Vorlagen, zum Beispiel „Film / Commercial“, sind aus dem Menü „…“ hierher umgezogen.
+
+### Spendenfenster
+
+GutenBackup kostet nichts und bleibt ohne Spende voll nutzbar. Ein Fenster fragt „Was ist dir GutenBackup wert?“.
+
+- Bei einer neuen Installation kommt es nach dem Willkommensfenster, danach beim Start alle 60 Tage. Wer die App schon benutzt, sieht es nach 60 Tagen zum ersten Mal.
+- Nach „Unterstützen“ oder „Schon gespendet“ ist 180 Tage Ruhe.
+- Während einer Kopie erscheint es nie.
+
+### Anleitung als PDF
+
+`GutenBackup-1.24.0-Anleitung.pdf` liegt neben der DMG. Auf 43 Seiten erklärt sie Installation, erste Kopie, Projekte, NAS, Tagesabschluss, Proxies und Dailies, dazu Checklisten zum Ausdrucken und Hilfe, wenn etwas hakt. Für die erste Kopie reicht Kapitel 4.
 
 ## Korrekturen
 
-- **Shuttle entfernen:** Die Rückfrage zählte eine Kopie als Sicherung, die schon als beschädigt erkannt war, wenn ihr Laufwerk gerade nicht angeschlossen war. Jetzt zählt sie nicht mehr. Dasselbe gilt für Kopien aus älteren Listen, von denen nur die Größe bekannt ist, und auf angeschlossenen Laufwerken für solche, die nur gefunden wurden.
-- **„Kann ausgeworfen werden“** steht bei einer Karte nur noch, wenn die App weiß, dass alles auf allen heutigen Zielen liegt. Wurde nur die Dateigröße geprüft, steht es gelb und mit diesem Zusatz da.
-- **`gutenbackup-cli offload`** endet mit Exit-Code 3, wenn ein Ziel fehlt oder Dateien auf der Karte nicht lesbar waren, und mit 4, wenn nur die Reports scheitern. Unbekannte oder unvollständige Angaben werden abgewiesen, bevor etwas kopiert wird. Skripte mit Tippfehlern, die bisher liefen, brechen jetzt ab. Auch die Ziele sind während der Kopie gegen Auswerfen gesperrt.
-- **MHL prüfen:** Zeigt ein Eintrag auf eine Datei außerhalb des Ordners, wird sie nicht angefasst. Die Prüfung meldet das und ist nie grün.
-- **Projekte von einem Laufwerk** bringen keine zusätzlichen Report-Ordner eines anderen Macs mehr mit. Eigene bitte in den Projekteinstellungen neu eintragen.
-- **BRAW-Proxies:** Hängt ein Clip, endet sein Proxy nach etwa 30 Sekunden als fehlgeschlagen, statt alles aufzuhalten.
-- **Skripte:** Beim Abbruch und bei Zeitüberschreitung enden auch Programme, die das Skript gestartet hat.
-- **Schlüssel für Push und Uploads** werden beim Speichern neu angelegt. Fragt macOS nach einem Update danach, hilft es, den Schlüssel einmal neu einzutragen.
-- Ungültige Upload-Adressen und beschädigte Zeilen in der Datenbank für Zwischenstände bringen die App nicht mehr zum Absturz.
+- **„Geprüft ✓“ ohne erreichbare Kopie:** War das NAS im Projekt ausgeschaltet, stand unter „Medien“ grün „Geprüft ✓“, auch wenn die einzige Kopie auf einem nicht verbundenen NAS lag. Jetzt steht dort „Offline“. Rolls und Drehtage, deren Laufwerke alle fehlen, bekommen kein grünes Häkchen mehr.
+- **Laufwerke mit eigenen Ordnern:** Tokens wie `{Client}` standen im Namen der Projektordner wörtlich auf der Platte. Jetzt wird der Wert eingesetzt. In Projekten, in denen schon kopiert wurde, bleiben die bisherigen Namen, damit alle Clips gefunden werden.
+
+## Geändert
+
+- **Keine Töne mehr:** Alle Signaltöne und der Schalter „Mit Ton“ sind weg. Meldungen und Mitteilungen bleiben sichtbar. Den Ton von Push-Mitteilungen bestimmt weiter dein Handy.
 
 ## Tests
 
-- 1.23.2 wurde von Hand ausprobiert. Einzelne Ergebnisse sind nicht festgehalten, und ein voller automatischer Testlauf fehlt für diese Version.
-- Der letzte festgehaltene volle Lauf war bei 1.23.0: 858 Tests bestanden.
+- Voller automatischer Lauf: 895 Tests bestanden, keiner fehlgeschlagen oder übersprungen. Danach kamen nur noch die Korrektur der Tokens und die Spendenerinnerung dazu, dafür liefen die betroffenen Tests noch einmal.
+- 15 Störfälle bestanden, darunter ein NAS, das wegfällt oder voll ist. Geprüft mit Disk-Images statt echter Laufwerke.
+- GoPro-Karten sind mit nachgebauten Karten durchgespielt und die Kopien per Prüfsumme verglichen.
+- Die fertige Version wurde von Hand ausprobiert. Einzelne Ergebnisse sind nicht festgehalten.
 
-## Installation
+## Installation und Update
 
-Steht in der [README](README.md#installation). Beim Update GutenBackup vorher beenden und die alte Version in „Programme“ ersetzen.
+Die Installation steht Schritt für Schritt in der [README](README.md#installation).
+
+Beim Update:
+1. Laufende Kopien abwarten und GutenBackup beenden.
+2. DMG öffnen, GutenBackup in „Programme“ ziehen und die alte Version ersetzen.
+3. Beim ersten Start muss macOS die App wieder erlauben. Fragt macOS nach einem gespeicherten Schlüssel, hilft es, ihn einmal neu einzutragen.
+
+Projekte und Einstellungen bleiben erhalten.
 
 ## Bekannt
 
@@ -59,10 +120,18 @@ Geht in die sichere Richtung oder betrifft nur die Anzeige:
 - Der Player wendet eine gewählte LUT auch auf ProRes RAW an, das Bild sieht dann falsch aus.
 - Zwei Zielordner auf derselben Festplatte zählen beim Entfernen als ein Laufwerk.
 
+Neu in 1.24.0:
+- Kommen auf eine schon kopierte, nicht formatierte GoPro-Karte neue Clips dazu, gehen sie in den Ordner des ersten Tages.
+- Ist ein Laufwerk mit einem GoPro-Ordner nicht verbunden und kennt dieser Mac den Ordner nicht, geht eine GoPro-Karte in die Projektstruktur.
+- Beim Überfahren einer GoPro-Karte mit der Maus steht die Roll als „A001“ da, im Ordner heißt sie „GoPro_A001“.
+- In einem Projekt ohne Kopien aus einer älteren Version werden Tokens auf Laufwerken mit eigenen Ordnern erst eingesetzt, wenn du diese Ordner einmal änderst.
+- Mit eingeschaltetem NAS bleibt „NAS ✓“ unter „Medien“ stehen, auch wenn das NAS gerade nicht verbunden ist.
+
 ## Noch offen
 
 Das ist noch nicht oder nicht vollständig geprüft:
 - Kopieren, NAS-Kopie und Tagesabschluss mit echten Kamerakarten, echten Shuttles und einem echten NAS, auch mit großen Datenmengen.
+- GoPro-Karten aus einer echten Kamera.
 - Die Projektsperre nach der ersten Kopie mit echter Karte, echtem Shuttle und NAS.
 - Eine SSD genau beim Schreiben abziehen. Mit einem Disk-Image ist es geprüft.
 - Echte Uploads ins Netz und das Auswerfen einer echten Karte.
