@@ -8,7 +8,7 @@ GutenBackup sichert Kameramaterial am Mac: Karten auf mehrere Laufwerke kopieren
 
 Die aktuelle Version liegt unter [Releases](../../releases). Lade dort die Datei `GutenBackup-….dmg`.
 
-Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht in der [Anleitung (PDF)](GutenBackup-1.24.0-Anleitung.pdf).
+Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [Benutzerhandbuch (PDF)](GutenBackup-1.24.0-Benutzerhandbuch.pdf).
 
 ## Was die App kann
 
