@@ -10,7 +10,7 @@ SHA-256 der DMG:
 - **Neue Projekte:** GoPro-Karten landen von Haus aus in der Ordnerstruktur des Projekts, nicht mehr in einem eigenen GoPro-Ordner.
 - **Laufende Projekte:** Es ändert sich nichts an vorhandenen Ordnern. Liegen schon GoPro-Karten in einem Projekt, geht es dort weiter.
 - **Töne:** Die App gibt keine Signaltöne mehr aus. Schau nach einer Kopie also auf die Anzeige.
-- **Anleitung:** Zum ersten Mal gibt es eine Anleitung als PDF, von der ersten Karte bis zum abgeschlossenen Drehtag.
+- **Benutzerhandbuch:** Zum ersten Mal gibt es ein Handbuch als PDF, von der ersten Karte bis zum abgeschlossenen Drehtag.
 
 ## Neu
 
@@ -55,9 +55,9 @@ GutenBackup kostet nichts und bleibt ohne Spende voll nutzbar. Ein Fenster fragt
 - Nach „Unterstützen“ oder „Schon gespendet“ ist 180 Tage Ruhe.
 - Während einer Kopie erscheint es nie.
 
-### Anleitung als PDF
+### Benutzerhandbuch als PDF
 
-`GutenBackup-1.24.0-Anleitung.pdf` liegt neben der DMG. Auf 43 Seiten erklärt sie Installation, erste Kopie, Projekte, NAS, Tagesabschluss, Proxies und Dailies, dazu Checklisten zum Ausdrucken und Hilfe, wenn etwas hakt. Für die erste Kopie reicht Kapitel 4.
+`GutenBackup-1.24.0-Benutzerhandbuch.pdf` liegt neben der DMG. Auf 23 Seiten beschreibt es Einrichtung, Offload, Verifizierung und Kartenfreigabe, NAS, Tagesabschluss, Abläufe, Proxies und Dailies, dazu Tokens, Kommandozeile, Fehlerbehebung und Tastenkürzel.
 
 ## Korrekturen
 
