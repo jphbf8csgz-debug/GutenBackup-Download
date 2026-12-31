@@ -2,13 +2,13 @@
 
 GutenBackup sichert Kameramaterial am Mac: Karten auf mehrere Laufwerke kopieren, jede Kopie per Prüfsumme prüfen und zu Hause aufs NAS bringen.
 
-> **Beta.** GutenBackup ist noch nicht vollständig geprüft. Offen sind vor allem Durchläufe mit echten Kamerakarten, einem echten NAS und echten Uploads. Verlass dich nicht allein auf die App: Prüfe deine Kopien selbst, bevor du eine Karte formatierst.
+> **Beta.** GutenBackup ist noch nicht vollständig geprüft. Offen sind vor allem die neue Oberfläche, große Datenmengen auf dem NAS und echte Uploads. Verlass dich nicht allein auf die App: Prüfe deine Kopien selbst, bevor du eine Karte formatierst.
 
 ## Download
 
 Die aktuelle Version liegt unter [Releases](../../releases). Lade dort die Datei `GutenBackup-….dmg`.
 
-Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [Benutzerhandbuch (PDF)](GutenBackup-1.24.0-Benutzerhandbuch.pdf).
+Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [Benutzerhandbuch (PDF)](GutenBackup-1.24.0-Benutzerhandbuch.pdf). Es beschreibt noch 1.24.0, in 1.25.0 sehen Hauptseite und Projekteinstellungen anders aus.
 
 ## Was die App kann
 
@@ -16,6 +16,7 @@ Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [B
 - MHL-Dateien schreiben und vorhandene Ordner damit prüfen
 - GoPro-Karten nach Kamera und Nummer benennen und in die Ordner des Projekts legen
 - Ordnerstrukturen als Vorlage sichern und in neuen Projekten laden
+- Clips in der Liste ignorieren, ohne etwas zu löschen
 - Anzeigen, welche Clips auf welchem Laufwerk liegen und was noch fehlt
 - Shuttles aufs NAS abgleichen und den Drehtag abschließen
 - Proxies und Dailies erzeugen, auf Wunsch mit LUT und Burn-ins
@@ -41,7 +42,7 @@ Was noch nicht geht oder ungeprüft ist, steht in den [Release Notes](Release%20
 Ob deine Datei vollständig ist, zeigt die Prüfsumme in den Release Notes:
 
 ```
-shasum -a 256 ~/Downloads/GutenBackup-1.24.0.dmg
+shasum -a 256 ~/Downloads/GutenBackup-1.25.0.dmg
 ```
 
 ## Nutzungsbedingungen
