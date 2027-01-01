@@ -1,63 +1,35 @@
-# GutenBackup 1.25.0 (Beta)
+# GutenBackup 1.26.0 (Beta)
 
-Build 72. Die Oberfläche ist aufgeräumt, Clips lassen sich ignorieren, und viele Fehler rund um „Karte kann formatiert werden“ und beschädigte Clips sind behoben. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
+Build 73. Ein nicht lesbarer Kartenstand gibt keine Karte mehr frei, einzelne Karten lassen sich aus der Queue entfernen, und Rückfragen und Wörter sind überall gleich. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
 
 SHA-256 der DMG:
-`c800ed96dfa7a9d1c090c909f24c2446fd9ce764945896640158a416957df964`
+`b8e461f3e22df53e49ae44d23e6b3acf50e228b5d5378a0f035a4c57c259a9ef`
 
-## Wichtig, wenn du von 1.24.0 kommst
+## Wichtig, wenn du von 1.25.0 oder älter kommst
 
-- In 1.24.0 heißt die Mitteilung „Karte kann raus“ nicht, dass zwei Kopien auf zwei Laufwerken da sind. Verlässlich ist dort nur „Karte kann formatiert werden“ in der App. Ab 1.25.0 sagen Mitteilung, Menüleiste und App dasselbe.
-- Kopierst du mit 1.24.0 eine Karte mit Lesefehlern noch einmal auf dasselbe Ziel, kann der schon gerettete Teil eines Clips verloren gehen. Nimm dafür 1.25.0.
+Zu jeder Karte merkt sich der Mac, was kopiert und was nicht lesbar war. Konnte die App diesen Stand selbst nicht lesen, zum Beispiel nach einem Plattenfehler, tat sie so, als gäbe es ihn nicht. War auf der Karte ein Clip nicht lesbar und ist er inzwischen von ihr verschwunden, konnte sie dadurch fälschlich „Karte kann formatiert werden“ zeigen. Ab 1.26.0 bleibt die Karte gesperrt, und die App sagt warum.
 
 ## Neu
 
-### Hauptseite
-- **Der Startknopf sagt, was er tut:** zum Beispiel „A001 auf 2 Ziele kopieren“, oder was noch fehlt. Er nimmt die gewählte Karte immer mit, auch wenn schon eine Queue wartet oder läuft.
-- **Karten und Laufwerke stehen links getrennt.** Bevor auf eine erkannte Kamerakarte geschrieben würde, zum Beispiel auf eine Blackmagic-SSD, fragt die App nach.
-- **Nachholen:** Ist ein ausgefallenes Ziel wieder da und die Karte steckt, heißt der Knopf „Auf SHUTTLE_2 nachholen“. Die Karte behält ihre Roll.
-- An der Karte steht zuerst, ob sie formatiert werden kann. Das NAS hat eine Zeile, der Rest steht im Menü.
-- Ein Projektmenü für alles. Der Easy Mode heißt dort „Ohne Projekt“.
+- **Einzelne Karten aus der Queue entfernen:** über „…“ an der Karte, außer sie läuft oder hat noch offene Schritte. Ist sie nicht vollständig kopiert, fragt die App vorher nach.
+- **Hinweis auf nicht lesbare Kartenstände:** Er steht oben auf der Hauptseite. Ist die Datei wirklich kaputt, kannst du sie nach einer Rückfrage abhaken. Sie bleibt dann unter anderem Namen liegen.
 
-### Medien
-- **Clips ignorieren:** Rechtsklick auf einen oder mehrere Clips und „Ignorieren“, oder „Roll ignorieren“ im Menü einer Roll. Sie fehlen dann in Liste, Dailies, Tages-Proxies, Übergabe und Exporten. Gelöscht wird nichts, und aufs NAS kommen sie weiterhin. Über „Ignoriert“ blendest du sie ein und holst sie zurück, ⌘Z geht auch. Fehlende, beschädigte oder ungeprüfte Clips bleiben immer sichtbar.
-- Abspielen, Prüfen und Exportieren sind sichtbar, der Rest steht unter „Bearbeiten“.
+## Einheitlicher
 
-### Projekteinstellungen
-- Vier Reiter: Projekt, Ordner & Namen (mit GoPro), Nach dem Kopieren, Prüfung & Berichte.
-- „Nach dem Kopieren“ zeigt auf einer Seite, was nach jeder Karte und was am Ende des Drehtags passiert. Watch-Folder stehen jetzt in den Preferences.
-- „Neues Projekt“ legt es an und öffnet seine Projekteinstellungen.
-- **Ordner & Namen:** Die vier fertigen Vorlagen sind weg, eigene bleiben. „Ordner nummerieren (01_, 02_ …)“ steht rechts unter „Sortieren“.
+- **Löschen fragt immer nach,** jetzt auch bei Abläufen, Kameras, Skripten, Watch-Foldern und Zugangsdaten. Return bricht ab.
+- **Gleiche Wörter auf allen Seiten:** „Karte kann formatiert werden“, „Abbrechen…“ und „geprüft“.
+- „Queue“ im Menü liegt auf ⇧⌘U.
 
 ## Korrekturen
 
-### Karte und Kopie
-- **Teilweise lesbarer Clip:** Gibt die Karte einen Clip beim neuen Versuch nicht mehr her, bleibt der schon kopierte Teil liegen. Die übrigen Clips laufen weiter.
-- **Nicht lesbarer Clip, der von der Karte verschwindet**, zum Beispiel nach einer Reparatur: Die Karte wird dadurch nicht mehr frei, und Drehtag und „Medien“ nennen ihn weiter, auch nach einem Abbruch oder Neustart. Ist er wirklich verloren oder anders gerettet, hakst du ihn unter „Medien“ im Menü der Roll ab: „Nicht lesbare Dateien als verloren abhaken…“.
-- **Weitermachen nach einem Absturz** geht jetzt auch auf Shuttles mit ExFAT.
-- **Neu bespielte Karte:** „Erneut einreihen“ machte den alten Auftrag grün, obwohl das erste Material auf dem ausgefallenen Ziel fehlte. Jetzt bricht es ab, und die Lücke bleibt offen.
-- **Abgezogenes Ziel außerhalb von `/Volumes`:** Die Karte ging auf die Mac-Platte und zählte als kopiert. Jetzt gilt das Ziel als nicht verbunden.
-- **Doppelte Roll:** Nach einer abgebrochenen Karte oder neben einer laufenden Kopie bekam die nächste Karte dieselbe Roll. Das ist behoben.
-
-### Farbe und Text sagen dasselbe
-- Die Menüleiste ist nur grün, wenn die Karte formatiert werden darf. In Ruhe zeigt sie keinen Haken mehr.
-- „Kopien auf dem Shuttle prüfen“ ist nur grün, wenn jede Kopie gelesen und verglichen wurde.
-- Fehlen auf einem später hinzugefügten Shuttle frühere Karten, sagt die App es gelb, mit Ziel und Anzahl.
-- „Nicht automatisch kopiert“ ist ein gelber Hinweis, der stehen bleibt.
-
-### Drehtag, NAS und Abläufe
-- Uploads gehen nach nachgeholten Proxies noch einmal los, und „Drehtag abschließen“ bleibt offen, bis alles geprüft ist.
-- Ein gleichnamiger fremder Ordner auf dem NAS wird nicht mehr als Ziel des Projekts genommen.
-- NAS verbinden: „Abbrechen“ beendet auch eine laufende Verbindung.
+- **Nicht lesbarer Kartenstand:** Karte, Roll, Drehtag und NAS werden nicht grün, solange er nicht geklärt ist. Ein Ablauf über die Kommandozeile endet mit Fehlercode, wenn es diese Karte betrifft.
+- **Nie kopierte Dateien** bleiben auch nach einem halben Jahr bekannt. Bisher räumte die App diesen Stand nach 180 Tagen weg.
 
 ## Tests
 
-- Voller automatischer Lauf: 1022 Tests bestanden, keiner fehlgeschlagen oder übersprungen.
-- Zum ersten Mal mit echten Laufwerken geprüft: eine SD-Karte und eine SATA-SSD als Karte, zwei NVMe-SSDs als Shuttles, echte Clips einer DJI Ronin (19,8 und 17,8 GB), automatisch gesteuert. Jede Datei wurde außerhalb der App per SHA-256 verglichen.
-  - Karte oder Shuttle mitten in der Kopie per Software ausgeworfen, Programm abgeschossen, Kopie beschädigt: Die Karte war erst mit zwei guten Kopien frei.
-  - Ein nicht lesbarer Clip hält die Karte gesperrt, auch wenn er danach verschwindet. Eine neu formatierte Karte mit gleichen Clipnamen überschreibt nichts.
-  - Eine kleine Karte (714 MB) kam per WLAN vollständig aufs NAS, auch nach einem Abbruch und mit einer nachträglich fehlenden Datei.
-- 16 feste Störfälle mit jeder der beiden Karten bestanden. Von zehn zufälligen Störfällen sind neun bestanden. In einem blieb ein halber Clip als versteckte Datei liegen, ohne Verlust und ohne falsche Freigabe, siehe „Bekannt“.
+- Voller automatischer Lauf: 1039 Tests bestanden, keiner fehlgeschlagen oder übersprungen.
+- Alle 16 festen Störfälle mit Test-Images bestanden, zum Beispiel Karte gezogen, Shuttle ausgefallen, Programm abgeschossen, NAS weg oder voll.
+- Mit echten Karten, Shuttles und NAS lief zuletzt die 1.25.0.
 
 ## Installation und Update
 
@@ -75,7 +47,6 @@ Projekte und Einstellungen bleiben erhalten.
 Kann in seltenen Fällen mehr sagen, als bewiesen ist:
 - Listen aus 1.22.1 und älter verraten nicht, ob eine Kopie nur nach Größe geprüft wurde. Hast du damals „nur Dateigröße“ benutzt, prüfe diese Ordner einmal mit „Ordner mit MHL prüfen“.
 - Begleitdateien über 768 KB von Karten, die vor 1.22.0 kopiert wurden, werden auf dem NAS nur in Stichproben verglichen, wenn du sie selbst dorthin legst.
-- Lässt sich der gespeicherte Stand einer Karte auf dem Mac nicht lesen, zum Beispiel nach einem Plattenfehler, sagt die App das nicht. Meist bleibt die Karte dann gesperrt. War auf ihr aber ein Clip nicht lesbar und ist er inzwischen verschwunden, weiß die App davon nichts mehr. Formatiere eine Karte mit Lesefehlern deshalb nie allein nach der Anzeige.
 
 Geht in die sichere Richtung oder betrifft nur die Anzeige:
 - Scheitert FFmpeg an einem Clip, gilt er mit eigener Bitrate als fehlgeschlagen. Mit „Automatisch“ gibt es noch einen Ersatzweg.
@@ -123,10 +94,17 @@ Neu in 1.25.0:
 - „Proxies fertig“ beim Drehtag prüft nur, ob die Datei da ist, nicht ihre Länge.
 - Das Benutzerhandbuch beschreibt noch 1.24.0.
 
+Neu in 1.26.0:
+- Kommt eine Kopie aufs NAS, während der Stand der Karte gerade nicht lesbar ist, zählt sie danach nicht für die Karte. Sie bleibt dann gesperrt, bis sie noch einmal kopiert wird.
+- Ist ein Kartenstand nicht lesbar, melden Skript und Webhook der Kommandozeile trotzdem die fertige Kopie. Gesperrt wird die Karte über den Exit-Code und die Ausgabe.
+- Nach einem fehlenden Leserecht lässt sich der Hinweis nicht abhaken. Die Datei kann in Ordnung sein, deshalb muss erst das Recht wieder stimmen.
+
 ## Noch offen
 
 Das ist noch nicht oder nicht vollständig geprüft:
-- Die neue Oberfläche von Hand: Fenster der Menüleiste, Sätze zum Formatieren, der gelbe Hinweis bei einem später hinzugefügten Shuttle, „Ignorieren“ und „Als verloren abhaken“.
+- Was in 1.26.0 neu ist, von Hand in der App: einzelne Karten entfernen, die Rückfragen beim Löschen und der Hinweis auf einen nicht lesbaren Kartenstand.
+- 1.26.0 mit echten Karten, Shuttles und NAS. Zuletzt war das die 1.25.0.
+- Die Oberfläche seit 1.25.0 von Hand: Fenster der Menüleiste, Sätze zum Formatieren, der gelbe Hinweis bei einem später hinzugefügten Shuttle, „Ignorieren“ und „Als verloren abhaken“.
 - Ein echtes Kabel beim Schreiben ziehen. Geprüft ist das Auswerfen per Software.
 - Große Datenmengen auf dem NAS und der Tagesabschluss mit echten Karten.
 - GoPro-Karten aus einer echten Kamera.
