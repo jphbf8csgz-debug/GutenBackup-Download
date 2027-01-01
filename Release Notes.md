@@ -1,35 +1,44 @@
-# GutenBackup 1.26.0 (Beta)
+# GutenBackup 1.27.0 (Beta)
 
-Build 73. Ein nicht lesbarer Kartenstand gibt keine Karte mehr frei, einzelne Karten lassen sich aus der Queue entfernen, und Rückfragen und Wörter sind überall gleich. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
+Build 74. Ein falsches „Drehtag vollständig“ ist behoben, Bildsequenzen sind ein Clip, halbe Clips räumt die App selbst auf, unvollständige Proxies gelten beim Drehtag nicht mehr als fertig, und die App sagt, wenn es eine neue Version gibt. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
 
 SHA-256 der DMG:
-`b8e461f3e22df53e49ae44d23e6b3acf50e228b5d5378a0f035a4c57c259a9ef`
+`c9b363953e0764d4c6bfefc8fa61ec1cf66b5b7e7b1d0638f9e78746a214580e`
 
-## Wichtig, wenn du von 1.25.0 oder älter kommst
+**Karten mit ARRIRAW oder CinemaDNG:** Bildsequenzen sind nur mit nachgebauten Dateien geprüft. Vergleiche vor dem Formatieren die Bilder auf den Zielen mit der Karte.
 
-Zu jeder Karte merkt sich der Mac, was kopiert und was nicht lesbar war. Konnte die App diesen Stand selbst nicht lesen, zum Beispiel nach einem Plattenfehler, tat sie so, als gäbe es ihn nicht. War auf der Karte ein Clip nicht lesbar und ist er inzwischen von ihr verschwunden, konnte sie dadurch fälschlich „Karte kann formatiert werden“ zeigen. Ab 1.26.0 bleibt die Karte gesperrt, und die App sagt warum.
+## Wichtig, wenn du von 1.26.0 oder älter kommst
+
+- **„Drehtag vollständig“ konnte falsch sein.** Fehlte auf einem angeschlossenen Shuttle der Projektordner, zählte die App das Shuttle als nicht angeschlossen und nannte den Tag vollständig. „Karte kann formatiert werden“ war nicht betroffen. Hattest du beim Abschließen alle Shuttles angesteckt und wurde trotzdem eines als nicht angeschlossen genannt, sieh dort nach, ob der Projektordner da ist.
+- **Google Drive und andere Cloud-Ordner:** „Hochgeladen ✓“ hieß bisher nur, dass die Dateien im Ordner auf dem Mac liegen. Lief Google Drive nicht, war nichts in der Cloud. Sieh bei wichtigen Uploads einmal in Google Drive nach.
+- **Ton unter Proxies und Dailies** lag bei 23,976 und 29,97 Bildern/s je nach Uhrzeit bis zu etwa zwei Bilder daneben. Schon erzeugte ändern sich nicht. Brauchst du sie bildgenau, lösche sie und erzeuge sie neu.
+- **„Proxies fertig“ konnte zu viel sagen.** Bis 1.26.0 reichte es beim Drehtag, dass die Datei da ist. Wurde ein Shuttle beim Schreiben gezogen, konnte ein halber Proxy als fertig gelten. Die Originale waren davon nicht betroffen. Hast du Proxies weitergegeben, schließe den Drehtag in 1.27.0 noch einmal ab: Die App nennt unvollständige mit Pfad.
+- **„Dateien umbenennen“ zerlegte Bildsequenzen.** Bei ARRIRAW und CinemaDNG bekam jedes Bild eine eigene Clipnummer. Der Inhalt blieb erhalten, die Namen passten nicht mehr zusammen.
 
 ## Neu
 
-- **Einzelne Karten aus der Queue entfernen:** über „…“ an der Karte, außer sie läuft oder hat noch offene Schritte. Ist sie nicht vollständig kopiert, fragt die App vorher nach.
-- **Hinweis auf nicht lesbare Kartenstände:** Er steht oben auf der Hauptseite. Ist die Datei wirklich kaputt, kannst du sie nach einer Rückfrage abhaken. Sie bleibt dann unter anderem Namen liegen.
-
-## Einheitlicher
-
-- **Löschen fragt immer nach,** jetzt auch bei Abläufen, Kameras, Skripten, Watch-Foldern und Zugangsdaten. Return bricht ab.
-- **Gleiche Wörter auf allen Seiten:** „Karte kann formatiert werden“, „Abbrechen…“ und „geprüft“.
-- „Queue“ im Menü liegt auf ⇧⌘U.
+- **Bildsequenzen als ein Clip:** Die Bilder einer ARRIRAW- oder CinemaDNG-Aufnahme sind in „Medien“, in der Zählung, bei Notizen und in Berichten, ALE und CSV ein Clip. Kopiert, geprüft und im MHL versiegelt wird weiter jedes einzelne Bild. Eine Sequenz ist nie grüner als ihr schlechtestes Bild, zum Beispiel „3 von 2400 Bildern beschädigt“. Fotos im DNG-Format bleiben einzelne Dateien.
+- **Ein Proxy je ARRIRAW-Clip** über das ARRI Reference Tool. Ist er kürzer als der Clip, wird er verworfen.
+- **„Update verfügbar“:** Gibt es eine neuere Version, steht das oben auf der Hauptseite, mit „Ansehen“ und einem Kreuz. Solange die App kopiert, prüft, hochlädt oder Proxies und Dailies erzeugt, bleibt der Hinweis weg. Nach dem Kreuz kommt er erst bei der nächsten Version wieder.
+- **Selbst nachsehen:** „Hilfe“ → „Nach Updates suchen…“. Abschalten lässt sich der Hinweis unter Preferences → Allgemein → „Updates“. Die App fragt höchstens einmal am Tag bei GitHub nach, lädt und installiert nichts und überträgt nichts über Projekte oder Karten.
 
 ## Korrekturen
 
-- **Nicht lesbarer Kartenstand:** Karte, Roll, Drehtag und NAS werden nicht grün, solange er nicht geklärt ist. Ein Ablauf über die Kommandozeile endet mit Fehlercode, wenn es diese Karte betrifft.
-- **Nie kopierte Dateien** bleiben auch nach einem halben Jahr bekannt. Bisher räumte die App diesen Stand nach 180 Tagen weg.
+- **Drehtag-Ende:** Fehlt auf einem angeschlossenen Shuttle der Projektordner, wird die Karte als fehlend genannt, und der Tag bleibt offen.
+- **Upload in einen Ordner:** Es steht „Im Ordner ✓“ statt „Hochgeladen ✓“ da, mit dem Hinweis, dass erst das Programm der Cloud hochlädt.
+- **Ton** sitzt bei 23,976 und 29,97 Bildern/s den ganzen Tag bildgenau.
+- **Überwachte Ordner:** Starten zwei in derselben Sekunde, bekommt jeder eine eigene Roll. Bisher teilten sich gleichnamige Clips die Notizen, und ein Daily konnte ohne Hinweis fehlen.
+- **Halbe Clips:** Nach einem Abbruch konnte der Anfang eines Clips als versteckte Datei für immer auf dem Shuttle bleiben. Jetzt entfernt ihn die App, sobald der ganze Clip geprüft auf demselben Ziel liegt. Sie vergleicht dafür jedes Byte. Was abweicht oder nicht lesbar ist, bleibt liegen, und bei „Nur Dateigröße“ entfernt sie nichts.
+- **Proxies beim Drehtag** zählen nur noch, wenn sie vollständig sind und ihre Länge zum Clip passt, bei Bildsequenzen auch die Zahl der Bilder. Einen unvollständigen nennt die App mit Pfad und löscht ihn nicht.
+- **Neue Proxies** bekommen ihren Namen erst, wenn sie ganz auf dem Laufwerk liegen.
+- **Umbenennen und gleiche Namen:** Eine Bildsequenz bleibt zusammen und behält ihre Bildnummern, auch wenn sie wegen eines gleichen Namens „_02“ bekommt.
 
 ## Tests
 
-- Voller automatischer Lauf: 1039 Tests bestanden, keiner fehlgeschlagen oder übersprungen.
-- Alle 16 festen Störfälle mit Test-Images bestanden, zum Beispiel Karte gezogen, Shuttle ausgefallen, Programm abgeschossen, NAS weg oder voll.
-- Mit echten Karten, Shuttles und NAS lief zuletzt die 1.25.0.
+- Voller automatischer Lauf: 1092 Tests, 1090 bestanden. Zwei Tests zu Skripten haben auf dem ausgelasteten Mac ihre Zeitgrenze überschritten. Einzeln wiederholt bestanden beide dreimal.
+- Alle 17 festen Störfälle mit Test-Images bestanden, zum Beispiel Karte gezogen, Shuttle ausgefallen, Programm abgeschossen, NAS weg oder voll.
+- Ganzer Drehtag mit dieser Version in Testordnern und auf Test-Images: alle Dateien per SHA-256 auf jedem Laufwerk gleich.
+- Mit echter SD-Karte, zwei Shuttles, NAS (auch 50 GB mit Abbruch) und Google Drive lief ein ganzer Drehtag kurz vor dem Zusammenführen dieser Version: alle Dateien gleich.
 
 ## Installation und Update
 
@@ -90,26 +99,48 @@ Neu in 1.25.0:
 - Öffnest und bearbeitest du ein Projekt danach in 1.24.0 oder älter, sind ignorierte Clips dort wieder sichtbar.
 - Welche Clips auf einer Karte nicht lesbar waren, weiß nur der Mac, der sie kopiert hat.
 - Verschwinden alle Clips einer Karte, die nie ganz kopiert wurde, hält die App sie für neu bespielt. Der Drehtag bleibt offen, sobald einer ihrer Clips kopiert war.
-- Ein angefangener Clip, der nicht zur Karte passt, bleibt als versteckte Datei „.copypro.… .part“ auf dem Ziel, damit nichts verloren geht. Die App räumt ihn nicht weg, auch wenn der ganze Clip später dort liegt, und er belegt Platz. Das passiert zum Beispiel, wenn eine Kopie abbricht und dann eine andere Karte mit gleichen Clipnamen in denselben Ordner kommt.
-- „Proxies fertig“ beim Drehtag prüft nur, ob die Datei da ist, nicht ihre Länge.
-- Das Benutzerhandbuch beschreibt noch 1.24.0.
+- Ein angefangener Clip, der nicht zur Karte passt, bleibt als versteckte Datei „.copypro.… .part“ auf dem Ziel, bis der ganze Clip geprüft dort liegt. Sehr große (auf Festplatten ab etwa 10 GB) können auch danach liegen bleiben, weil die App dafür höchstens zwei Minuten sucht. Sie belegen nur Platz.
 
 Neu in 1.26.0:
 - Kommt eine Kopie aufs NAS, während der Stand der Karte gerade nicht lesbar ist, zählt sie danach nicht für die Karte. Sie bleibt dann gesperrt, bis sie noch einmal kopiert wird.
 - Ist ein Kartenstand nicht lesbar, melden Skript und Webhook der Kommandozeile trotzdem die fertige Kopie. Gesperrt wird die Karte über den Exit-Code und die Ausgabe.
 - Nach einem fehlenden Leserecht lässt sich der Hinweis nicht abhaken. Die Datei kann in Ordnung sein, deshalb muss erst das Recht wieder stimmen.
 
+Neu in 1.27.0:
+- CinemaDNG bekommt keinen Proxy. ARRIRAW bekommt nur einen, wenn das ARRI Reference Tool installiert ist.
+- Bildsequenzen fehlen in der Resolve-Timeline, und ihre Originale kommen nicht in die Dailies. Die App und die LIESMICH sagen das.
+- Weicht am Ziel ein Bild einer Sequenz ab, wird die ganze Sequenz unter „_02“ neu kopiert und braucht entsprechend Platz.
+- Haben zwei Clips denselben Namen, aber verschiedene Bildnummern, und landen ohne „Dateien umbenennen“ im selben Ordner, hält die App sie für einen Clip. Alle Bilder bleiben erhalten. Mit einem Ordner je Roll passiert das nicht.
+- Kopierst du aus einer CinemaDNG-Aufnahme nur ein einzelnes oder wenige Bilder mit „Dateien umbenennen“, gelten sie als Fotos und verlieren die Bildnummer. Das kann auch bei überwachten Ordnern passieren.
+- Dailies, die nur aus Bildsequenzen bestehen, gelten mit „Originale kopieren“ als fertig, sobald der Bericht des Tages da ist, auch wenn danach noch eine Karte dazukam.
+- Ein unvollständiger Proxy kann auf dem NAS unter dem richtigen Namen liegen bleiben, der neue liegt dann mit Nummer daneben, zum Beispiel „_02“. Die App nennt beim Abschließen auch immer nur eine kaputte Kopie. Nennt sie eine, lösche den Proxy auf allen Shuttles und auf dem NAS und schließe den Drehtag dann neu ab.
+- Ein Proxy gilt als fertig, wenn er auf einem der Laufwerke vollständig ist, nicht auf jedem.
+- Startest du aus „Medien“ einen Ablauf mit Upload, aber ohne den Schritt „Proxies“, geht ein vorhandener Proxy ungeprüft mit, auch ein unvollständiger. Der Tagesabschluss erkennt ihn.
+- Während die App nach halben Clips sucht, steht bei der Karte weiter „MHL-Siegel schreiben“. Liegt auf dem Ziel ein halber Clip, der zu nichts passt, kann das bei jeder Karte mit Bildsequenzen bis zu zwei Minuten dauern.
+
+Im Drehtag-Test gefunden, noch nicht behoben:
+- Neu gerenderte Dailies liegen auf dem NAS als „_02“ neben den alten. Sind sie genau gleich groß, bleiben ohne Hinweis die alten.
+- „Drehtag abschließen“ per Uhrzeit holt einen offenen Vortag nicht nach, wenn der neue Tag schon Karten hat. Schließe ihn dann von Hand ab.
+- Karten aus überwachten Ordnern heißen „WF_“ und die Uhrzeit und passen deshalb zu keiner Roll im Bericht.
+- Tondateien mit 23,976 Bildern/s stehen mit falschem Timecode in der Liste und in der ALE.
+- Der Take auf Klappen wird oft nicht gelesen.
+- Wird eine Datei auf dem NAS nach der Prüfung bei gleicher Größe beschädigt, merkt das erst eine gründliche Prüfung.
+- Ziele außerhalb von „/Volumes“, zum Beispiel über eine Verknüpfung im Benutzerordner, gelten getrennt als „fehlt“ statt „nicht angeschlossen“. Dasselbe gilt für ein anderes Laufwerk mit gleichem Namen.
+- Liegt ein Zielordner in einem anderen Zielordner, zählt dessen Kopie für beide.
+
 ## Noch offen
 
 Das ist noch nicht oder nicht vollständig geprüft:
-- Was in 1.26.0 neu ist, von Hand in der App: einzelne Karten entfernen, die Rückfragen beim Löschen und der Hinweis auf einen nicht lesbaren Kartenstand.
-- 1.26.0 mit echten Karten, Shuttles und NAS. Zuletzt war das die 1.25.0.
+- Was in 1.27.0 neu ist, von Hand in der App: der Hinweis „Update verfügbar“, die Meldungen zu unvollständigen Proxies und die Texte zum Upload in einen Ordner.
+- Echtes ARRIRAW und CinemaDNG und ein echter Lauf des ARRI Reference Tools.
+- Die fertige 1.27.0 mit echten Karten, Shuttles und NAS.
+- Einzelne Karten entfernen, die Rückfragen beim Löschen und der Hinweis auf einen nicht lesbaren Kartenstand (seit 1.26.0), von Hand in der App.
 - Die Oberfläche seit 1.25.0 von Hand: Fenster der Menüleiste, Sätze zum Formatieren, der gelbe Hinweis bei einem später hinzugefügten Shuttle, „Ignorieren“ und „Als verloren abhaken“.
 - Ein echtes Kabel beim Schreiben ziehen. Geprüft ist das Auswerfen per Software.
-- Große Datenmengen auf dem NAS und der Tagesabschluss mit echten Karten.
+- Abgebrochene Verbindung und volles NAS mit einem echten NAS.
 - GoPro-Karten aus einer echten Kamera.
-- Echte Uploads ins Netz und das Auswerfen einer echten Karte durch die App.
-- Reports und ALE in Resolve oder Avid einlesen.
+- Uploads zu S3, Frame.io und MASV und das automatische Auswerfen einer echten Karte.
+- Export und ALE in Resolve oder Avid einlesen, echte Berichte von Script und Ton und eine echte Klappe.
 - Proxies mit eigener Bitrate aus echtem Kameramaterial, in H.264 und bei fertigen Dailies.
 - „Skript hinzufügen…“ mit der Dateiauswahl und das Einfügen des Skript-Schritts im Ablauf-Editor.
 - Log-Umrechnung mit weiteren Kameras und ein Drehtagwechsel über eine echte Nacht.
