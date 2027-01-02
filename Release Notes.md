@@ -1,88 +1,40 @@
-# GutenBackup 1.28.0 (Beta)
+# GutenBackup 1.28.1 (Beta)
 
-Build 75. Abläufe baust du selbst aus Bausteinen, die App gibt es auch auf Englisch, Skripte erfahren den wirklichen Stand, und in den Projekteinstellungen schaltest du ab, was du nicht brauchst. Eine nicht lesbare Karte heißt nicht mehr „leer“, und halbe Proxies kommen nicht mehr aufs NAS. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
+Build 76. Im Baustein „Shuttle freigeben“ wählst du jetzt selbst aus, welches Shuttle geleert werden darf. Ein Shuttle, das voll weitergeht, zum Beispiel an die Regie, bleibt damit voll. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
 
 SHA-256 der DMG:
-`9536875d240fc44fa45faef3796ab6d3fb895eb99ae3b45a3b2e82c54252a3c5`
+`bbb872866a1184c266c27a795f189dfba37b80e27a4e7ff17608d4b27dc87ded`
 
 **Karten mit ARRIRAW oder CinemaDNG:** Bildsequenzen sind nur mit nachgebauten Dateien geprüft. Vergleiche vor dem Formatieren die Bilder auf den Zielen mit der Karte.
 
-## Wichtig, wenn du von 1.27.0 oder älter kommst
+**Du kommst von 1.27.0 oder älter?** Lies zuerst „Wichtig“ in den [Release Notes der 1.28.0](https://github.com/jphbf8csgz-debug/GutenBackup-Download/releases/tag/v1.28.0). Dort stehen auch alle Neuerungen seit 1.27.0.
 
-- **„Karte ist leer“ konnte falsch sein.** Durfte die App eine Karte oder einen Ordner nicht lesen, stand dort „Karte ist leer“, obwohl Material darauf liegen konnte. War nur ein versteckter Kameraordner nicht lesbar, fiel es gar nicht auf, und die Karte konnte als formatierbar gelten. Formatiere eine Karte, die als leer gemeldet wurde, erst, wenn du im Finder nachgesehen hast.
-- **Halbe Proxies auf dem NAS.** Bis 1.27.0 kam ein unvollständiger Proxy mit aufs NAS. Der gute lag später mit „_02“ oder „_03“ daneben, und der Tag galt als fertig. Kameradateien waren nicht betroffen. Liegen auf deinem NAS Proxies mit Nummer, sieh nach, welcher ganz ist. Die höchste Nummer ist nicht immer die richtige. 1.28.0 räumt alte Dateien dort nicht auf.
-- **Skripte am Ende des Drehtags** bekamen immer „success“, auch wenn Karten fehlten. Meldet dir ein eigenes Skript, dass alles gesichert ist, verlass dich nicht auf Meldungen aus älteren Versionen.
-- **„Ohne Projekt“ (früher Easy Mode) gibt es nicht mehr.** Aufträge, die noch in der Queue stehen, laufen zu Ende. War „Ohne Projekt“ beim Update aktiv, kopiert die App keine Karte von selbst, bis du ein Projekt wählst oder eine Karte von Hand startest. Die Fotoauswahl gibt es jetzt in jedem Projekt.
-- **Sprache:** Die App folgt jetzt der Sprache deines Macs. Steht er nicht auf Deutsch, ist sie nach dem Update englisch. Zurückstellen: Settings → General → Language.
-- **Deine Abläufe laufen unverändert weiter.** Sie gelten als global und stehen jetzt in den Projekteinstellungen unter „Abläufe“.
+## Wichtig, wenn du die 1.28.0 benutzt
+
+- **Die 1.28.0 konnte das falsche Shuttle nennen.** „Shuttle freigeben“ prüfte dort alle Shuttles der Reihe nach und gab das erste frei, bei dem alles stimmte. Das konnte auch das für die Regie sein. Gelöscht hat die App nichts, und zwei geprüfte Kopien auf anderen Laufwerken waren da. Leere kein Shuttle mehr nach einer Freigabe aus der 1.28.0.
+- **Nach dem Update ist kein Shuttle ausgewählt.** Ohne Haken gibt der Baustein nichts frei. Das gilt in jedem Projekt.
+- **Freigaben aus der 1.28.0 gelten nicht mehr.** Ein Shuttle, das dort freigegeben wurde, zählt trotzdem nicht als Kopie, weil du es schon geleert haben könntest. Bleibt es voll, sagst du das der App beim Setzen des Hakens.
 
 ## Neu
 
-### Abläufe aus Bausteinen
+- **Shuttle auswählen:** Projekteinstellungen → Abläufe → Baustein „Shuttle freigeben“. Setz dort den Haken bei dem Shuttle, das geleert werden darf. Das geht auch, wenn das Projekt gesperrt ist.
+- **Die anderen Shuttles bleiben voll.** Die App liest sie nur als zweite Kopie mit und nennt sie nie „kann geleert werden“.
+- **Die Auswahl gehört zum Projekt.** Ein Ablauf für alle Projekte kann so in jedem ein anderes Shuttle freigeben. Kopierst du ein Projekt oder übernimmst es von einem Laufwerk, ist dort nichts ausgewählt.
+- **Haken weg, Freigabe weg:** Nimmst du den Haken heraus, gilt eine Freigabe sofort nicht mehr, auch während der Prüfung und wenn das Shuttle nicht angeschlossen ist.
+- **Anderes Shuttle als bisher:** War das Shuttle, das jetzt voll bleiben soll, schon freigegeben, fragt die App „Bleibt … voll?“. Erst nach deinem Ja zählt es wieder als Kopie, und nur, wenn alles unverändert darauf liegt.
+- **Gleiche Laufwerksnamen:** Ist ein Laufwerk unter einem anderen Namen verbunden als seinem eigenen, weil zwei gleich heißen, oder ist sein Name nicht lesbar, gibt der Baustein nichts frei, solange ein Shuttle voll bleiben soll. Gib den Laufwerken verschiedene Namen. Dasselbe gilt, wenn ein Zielordner in einem anderen liegt.
+- **Der Probelauf** nennt die ausgewählten Shuttles, oder dass keines ausgewählt ist.
 
-- **Eigener Reiter:** Projekteinstellungen → „Abläufe“. Links stehen deine Abläufe, du legst beliebig viele an. Jeder hat Reihen von oben nach unten, was nebeneinander steht, läuft gleichzeitig. Bausteine setzt du mit Ziehen oder mit Klick ein. Fehlt etwas davor, sagt der Baustein es und setzt es auf Klick ein.
-- **Dieses Projekt oder alle:** Ein neuer Ablauf gehört dem offenen Projekt. Unter „Gilt für“ machst du ihn global. Die globalen stehen gesammelt in den Preferences unter „Abläufe“. Global heißt nur, dass er überall zur Wahl steht. Er startet erst, wo du ihn zuweist.
-- **Wann er startet:** nach jeder Karte, mit „Drehtag abschließen“, täglich zu einer Uhrzeit oder von Hand. Unter „Medien“ startest du ihn auch für Clips, die schon kopiert sind. Die Karte brauchst du dafür nicht.
-- **Bericht per E-Mail:** schickt Prüfzertifikat, Kontaktbogen oder Tagesübersicht als PDF. Das Konto trägst du einmal unter Preferences → Mitteilungen → „E-Mail“ ein. Bei Google und iCloud brauchst du ein App-Passwort. Gesendet wird nur verschlüsselt.
-- **Standbilder:** ein Bild oder drei je Clip als JPEG. Anfang und Ende lässt der Baustein aus, üblich sind 5 und 3 Sekunden. Auf Wunsch zeigt das erste Bild die Klappe.
-- **Warten:** bis zu einer Uhrzeit, eine Dauer, bis ein Laufwerk da ist oder bis keine Karte mehr kopiert wird.
-- **Shuttle freigeben:** liest jede Datei auf Shuttle und NAS neu und vergleicht sie. „kann geleert werden“ steht nur da, wenn danach zwei geprüfte Kopien auf zwei Laufwerken übrig bleiben. Von erzeugten Proxies und Dailies darf auf dem NAS eine andere, vollständige Fassung liegen, zum Beispiel mit Ton. Dann steht das dabei. Gelöscht wird nichts.
-- **Sortieren für den Schnitt:** kopiert Dailies, sonst Proxies, in Ordner je Szene oder je Kamera.
-- **Laufwerke auswerfen:** wirft am Ende die Shuttles aus, nach 60 Sekunden zum Abbrechen. Auf Wunsch schläft der Mac danach.
-- **QC-Hinweise** nennen auch Sprünge im Timecode und fehlenden Ton, mit einem Haken auch deine Kommentare aus „Medien“.
-- **Eigene Gruppen:** Bausteine, die du oft zusammen brauchst, sicherst du als Gruppe und setzt sie wie einen ein.
-- **Beim Lauf** siehst du an jedem Baustein, ob er wartet, läuft, fertig ist oder nicht geklappt hat. Du startest ihn neu oder überspringst ihn für heute.
-- **Probelauf** nennt auch die Dauer, sobald sie auf diesem Mac gemessen wurde.
-
-### Englische Oberfläche
-
-- Alle Fenster, Meldungen, Berichte und PDFs gibt es auf Deutsch und Englisch. Umstellen: Preferences → Allgemein → „Sprache“, danach „Neu starten“. Der Knopf ist aus, solange etwas läuft.
-- Namen von Ordnern und Dateien bleiben in beiden Sprachen gleich. Ein Projekt lässt sich in beiden öffnen. Der Workflow-Plan behält seine eigene Sprachwahl.
-- Kommandozeile, Handbuch und Release Notes bleiben deutsch.
-
-### Skripte
-
-- **Testen** zeigt die Ausgabe laufend, mit erfundenen Angaben oder denen einer schon kopierten Karte. Das Skript läuft dabei wirklich.
-- **Protokoll:** die letzten 50 Läufe mit Ausgabe, auch aus Abläufen.
-- **„Neu aus Beispiel“:** fünf fertige Skripte zum Anpassen.
-- **Argumente und Zeitgrenze** stellst du je Skript ein. Häufige Fehler stehen in Klartext da, zum Beispiel, dass die Datei als RTF gesichert ist.
-- **Originale im Blick:** Vor und nach jedem Skript vergleicht die App Größe und Änderungszeit der Originale. Fehlt danach etwas oder ist es anders, meldet sie es rot, und die Kopie zählt erst wieder nach einer Prüfung.
-- **„Läuft“** im Ablauf: immer, nur wenn davor alles geklappt hat, oder nur wenn davor etwas nicht geklappt hat.
-- **Werte:** Ein Skript gibt Werte an spätere Skripte, Mitteilungen und Mails weiter.
-- **Von außen starten:** Ein Link startet einen Ablauf, zum Beispiel vom Stream Deck, wenn du es beim Ablauf erlaubst. Sonst ist das aus, weil auch eine Webseite einen Link öffnen kann.
-- **Kommandozeile:** `gutenbackup-cli run --json` gibt das Ergebnis als JSON aus.
-
-### Projekteinstellungen mit Schaltern
-
-- **„Drehtage verwenden“**, **„Dateifilter verwenden“** und **„Berichte erstellen“**. Aus heißt: Die Funktion wirkt nicht, deine Eingaben bleiben gespeichert. Bestehende Projekte verhalten sich wie vorher.
-- **Ohne Drehtage** steht in neuen Ordner- und Dateinamen kein Drehtag, und aus „Drehtag abschließen“ wird „Projekt abschließen“. Liegen im Projekt schon Karten mehrerer Drehtage, bleibt es beim Abschließen je Tag, damit keine übersehen wird.
-- **Shuttle-Rotation und ARRI** zeigen ihre Einzelheiten nur, wenn sie an sind. Aktive Kamera, Roll und Clip-Zähler stehen jetzt bei „Kameras & Ton“.
-- **„Fotos…“** steht in jedem Projekt auf der Karte der Quelle, sobald Fotos darauf sind: ansehen, bewerten, auswählen, nach RAW und JPEG trennen.
-
-## Korrekturen
-
-- **Nicht lesbare Karte:** Überall steht „nicht lesbar, nicht formatieren“ statt „Karte ist leer“, auch wenn nur ein Ordner nicht lesbar ist.
-- **Proxies und NAS:** Ein unvollständiger Proxy bleibt auf dem Shuttle und wird genannt. „Alles auf dem NAS“ kommt erst, wenn er ganz ist. Liegt ein halber auf dem NAS, den GutenBackup geschrieben hat, nimmt der ganze seinen Platz ein, sobald er geprüft ist. Fremde oder veränderte Dateien und alles von der Kamera werden nie ersetzt.
-- **Uploads aus „Medien“,** „Standbilder“ und „Sortieren“ nehmen keine unvollständigen Proxies mehr.
-- **Skripte am Ende des Drehtags** bekommen nur noch „success“, wenn die Prüfung nichts Fehlendes gefunden hat.
-- **Beschädigte Kopien,** die während einer laufenden Prüfung gefunden werden, bleiben auch nach deren Ende vermerkt.
-- **Tagesabschluss:** Scheitert der Upload, kommt die Abschlussmitteilung trotzdem und nennt ihn zuerst.
-- **Offener Vortag:** Startet der Tagesabschluss von selbst und der Tag davor ist noch offen, sagt es eine Mitteilung.
-- **Bildsequenzen,** deren Bilder nur eine Nummer tragen, heißen auch dann wie ihr Ordner, wenn die Kopie dort beginnt. Bisher wurden ihre Proxies nicht erkannt und neu gerechnet.
-- **Hängende Schritte:** Proxies mit Ton, Standbilder und das Auslesen von Clips konnten unter hoher Last hängen bleiben, obwohl ein Hilfsprogramm schon fertig war. Das ist behoben.
-- **Ton:** Tondateien haben jetzt den richtigen Start- und End-Timecode in Clipliste, Berichten und Exporten, bildgenau und mit ihrer eigenen Bildrate. DaVinci Resolve 21.1.1 ordnet sie beim Import der Metadaten zu. Schon kopierter Ton behält in seinem Projekt den alten Timecode, bis er noch einmal kopiert wird.
+**So passt es zu zwei Shuttles, von denen eines an die Regie geht:** Kopiere jede Karte auf beide und aufs NAS. Setz den Haken nur bei deinem Shuttle. Für die Freigabe müssen beide Shuttles und das NAS angeschlossen sein, prüfe also, bevor das andere Shuttle weggeht.
 
 ## Tests
 
-- **Voller Lauf am endgültigen Stand:** alle 1455 Tests bestanden.
-- **Ganzer Drehtag ohne Klicks** in Testordnern und auf Disk-Images: drei Karten auf zwei Shuttles und NAS, mit Ton, Proxies und Dailies. Alle 16 Originale sind auf beiden Shuttles und dem NAS gleich, per SHA-256 verglichen. Ein auf dem NAS beschädigter Proxy verhindert die Freigabe, eine geänderte Datei auf dem Shuttle hebt sie auf.
-- **Störfälle auf Disk-Images:** alle 17 festen Fälle bestanden, dazu Bildsequenzen mit drei Abläufen und ein zufälliger. Sechs davon liefen nach den ersten Korrekturen noch einmal. Die letzten Korrekturen betreffen „Shuttle freigeben“ und das Warten auf Hilfsprogramme, dafür liefen die Störfälle nicht noch einmal.
-- **Ton:** 162 erzeugte Tondateien haben in Resolve 21.1.1 denselben Timecode wie in GutenBackup.
+- **Voller Lauf am endgültigen Stand:** alle 1468 Tests bestanden, 13 davon sind neu.
+- **Drehtag mit Auswahl, ohne Klicks** auf Disk-Images mit einer Karte, zwei Shuttles und NAS. Ohne Auswahl wird nichts frei. Ist nur S2 ausgewählt, wird nur S2 frei, und S1 wird nirgends genannt. Nach dem Wechsel auf S1 verfällt die Freigabe von S2, und S1 wird nicht frei, weil S2 nicht mehr als Kopie zählt. Alle Originale waren nach jedem Lauf auf beiden Shuttles und dem NAS gleich, per SHA-256 verglichen.
 - **DMG:** Abbild und Signatur geprüft. Die App startet auf Deutsch und Englisch.
+- **Nicht wiederholt:** Die Störfälle beim Kopieren liefen zuletzt mit einem Vorstand der 1.28.0. Am Kopieren hat sich seitdem nichts geändert.
 
-Nicht geprüft sind echte Karten, Shuttles und NAS mit dieser Version, Aussehen und Bedienung der Fenster und ein echter Tonrecorder. BRAW ist nicht mit einem Clip aus einer echten Kamera geprüft.
-
-- Kabel von Hand gezogen, mit 1.27.0 und nicht mit dieser Version: eine SD-Karte beim Kopieren, ein Shuttle beim Kopieren und eines beim Prüfen. Keine Karte wurde zu früh freigegeben, nach dem Fortsetzen waren alle Clips gleich.
+Nicht geprüft sind der Haken und die Frage „Bleibt … voll?“ im Fenster, echte Karten, Shuttles und NAS mit dieser Version.
 
 ## Installation und Update
 
@@ -160,11 +112,15 @@ Neu in 1.27.0:
 - Ein Proxy gilt als fertig, wenn er auf einem der Laufwerke vollständig ist, nicht auf jedem.
 - Während die App nach halben Clips sucht, steht bei der Karte weiter „MHL-Siegel schreiben“. Liegt auf dem Ziel ein halber Clip, der zu nichts passt, kann das bei jeder Karte mit Bildsequenzen bis zu zwei Minuten dauern.
 
+Neu in 1.28.1:
+- Heißen zwei Shuttles im Projekt „X“ und „X 1“ und ist nur „X“ verbunden, gibt der Baustein nichts frei, auch wenn die Laufwerke wirklich so heißen. Verbinde dann beide.
+- Ist das zweite Shuttle schon weg, wird deins nicht frei. Dann wäre das NAS die einzige Kopie, die die App sehen kann.
+- Öffnest du das Projekt danach in der 1.28.0, gilt die Auswahl dort nicht, und der Baustein prüft wieder alle Shuttles.
+
 Neu in 1.28.0:
 - Ein unvollständiger Proxy auf dem Shuttle bleibt liegen, bis du ihn löschst. Erst dann erzeugt die App ihn neu.
 - Wurde eine Karte an einem anderen Mac kopiert, hält die App einen unvollständigen Proxy der Kamera für einen selbst erzeugten. Er bleibt auf dem Shuttle und wird genannt.
 - Ist die Clipliste oder ein Kartenstand nicht lesbar, ersetzt die App auf dem NAS nichts. Ein ganzer Proxy kommt dann als „_02“ neben den unvollständigen.
-- „Shuttle freigeben“ prüft immer alle Shuttles des Projekts der Reihe nach. Gibst du eines davon voll weiter, kann auch dieses als „kann geleert werden“ dastehen. Lass den Baustein dann aus.
 - „Shuttle freigeben“ lässt eine andere Fassung nur bei Proxies und Dailies gelten, die die App auf diesem Mac selbst erzeugt und aufs NAS gebracht hat. Alles andere muss gleich sein, auch Proxies der Kamera und von Hand geänderte Listen. Haben zwei Karten Clips mit demselben Namen, gilt es nur für Proxies im Ordner ihrer Karte. Sonst bleibt das Shuttle behalten.
 - Ein zum Leeren freigegebenes Shuttle, das nicht angeschlossen ist, hält den Drehtag offen: Die App weiß nicht, ob es schon leer ist. Beginnst du die Liste der freigegebenen Shuttles neu, vergisst sie das.
 - Nach einem Neustart prüft die App eine ältere Freigabe nicht mehr von selbst nach. Lass das Shuttle vor dem Leeren noch einmal prüfen, wenn du die App dazwischen beendet hast.
@@ -192,7 +148,7 @@ Im Drehtag-Test gefunden, noch nicht behoben:
 ## Noch offen
 
 Das ist noch nicht oder nicht vollständig geprüft:
-- Die fertige 1.28.0 mit echten Karten, Shuttles und NAS.
+- Die fertige 1.28.1 mit echten Karten, Shuttles und NAS.
 - Der Knopf „Nachholen“, nachdem ein Shuttle wirklich abgezogen wurde.
 - ALE in Resolve oder Avid einlesen. Die Timelines (FCPXML) ließen sich am 2. Januar 2027 in Resolve importieren.
 - Echte Berichte von Script und Ton (ZoeLog, ScriptE, Tonrecorder) und eine echte Klappe.
@@ -208,6 +164,10 @@ Neu in 1.27.0:
 - Echtes ARRIRAW und CinemaDNG und ein echter Lauf des ARRI Reference Tools.
 - Der Hinweis „Update verfügbar“: „Ansehen“, das Kreuz, „Nach Updates suchen…“ und der Schalter in den Preferences.
 - Die Meldungen zu unvollständigen Proxies beim Tagesabschluss und die neuen Texte zum Upload in einen Ordner.
+
+Neu in 1.28.1:
+- Der Haken im Baustein „Shuttle freigeben“ und die Frage „Bleibt … voll?“, auch im gesperrten Projekt.
+- Ein Lauf mit Auswahl auf echten Shuttles und NAS.
 
 Neu in 1.28.0:
 - Die neue Seite „Abläufe“: Bausteine ziehen und anklicken, Gruppen, neu starten, für heute überspringen.
