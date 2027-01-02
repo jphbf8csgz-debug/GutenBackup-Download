@@ -1,44 +1,88 @@
-# GutenBackup 1.27.0 (Beta)
+# GutenBackup 1.28.0 (Beta)
 
-Build 74. Ein falsches „Drehtag vollständig“ ist behoben, Bildsequenzen sind ein Clip, halbe Clips räumt die App selbst auf, unvollständige Proxies gelten beim Drehtag nicht mehr als fertig, und die App sagt, wenn es eine neue Version gibt. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
+Build 75. Abläufe baust du selbst aus Bausteinen, die App gibt es auch auf Englisch, Skripte erfahren den wirklichen Stand, und in den Projekteinstellungen schaltest du ab, was du nicht brauchst. Eine nicht lesbare Karte heißt nicht mehr „leer“, und halbe Proxies kommen nicht mehr aufs NAS. GutenBackup ist weiter eine Beta, siehe „Noch offen“.
 
 SHA-256 der DMG:
-`c9b363953e0764d4c6bfefc8fa61ec1cf66b5b7e7b1d0638f9e78746a214580e`
+`9536875d240fc44fa45faef3796ab6d3fb895eb99ae3b45a3b2e82c54252a3c5`
 
 **Karten mit ARRIRAW oder CinemaDNG:** Bildsequenzen sind nur mit nachgebauten Dateien geprüft. Vergleiche vor dem Formatieren die Bilder auf den Zielen mit der Karte.
 
-## Wichtig, wenn du von 1.26.0 oder älter kommst
+## Wichtig, wenn du von 1.27.0 oder älter kommst
 
-- **„Drehtag vollständig“ konnte falsch sein.** Fehlte auf einem angeschlossenen Shuttle der Projektordner, zählte die App das Shuttle als nicht angeschlossen und nannte den Tag vollständig. „Karte kann formatiert werden“ war nicht betroffen. Hattest du beim Abschließen alle Shuttles angesteckt und wurde trotzdem eines als nicht angeschlossen genannt, sieh dort nach, ob der Projektordner da ist.
-- **Google Drive und andere Cloud-Ordner:** „Hochgeladen ✓“ hieß bisher nur, dass die Dateien im Ordner auf dem Mac liegen. Lief Google Drive nicht, war nichts in der Cloud. Sieh bei wichtigen Uploads einmal in Google Drive nach.
-- **Ton unter Proxies und Dailies** lag bei 23,976 und 29,97 Bildern/s je nach Uhrzeit bis zu etwa zwei Bilder daneben. Schon erzeugte ändern sich nicht. Brauchst du sie bildgenau, lösche sie und erzeuge sie neu.
-- **„Proxies fertig“ konnte zu viel sagen.** Bis 1.26.0 reichte es beim Drehtag, dass die Datei da ist. Wurde ein Shuttle beim Schreiben gezogen, konnte ein halber Proxy als fertig gelten. Die Originale waren davon nicht betroffen. Hast du Proxies weitergegeben, schließe den Drehtag in 1.27.0 noch einmal ab: Die App nennt unvollständige mit Pfad.
-- **„Dateien umbenennen“ zerlegte Bildsequenzen.** Bei ARRIRAW und CinemaDNG bekam jedes Bild eine eigene Clipnummer. Der Inhalt blieb erhalten, die Namen passten nicht mehr zusammen.
+- **„Karte ist leer“ konnte falsch sein.** Durfte die App eine Karte oder einen Ordner nicht lesen, stand dort „Karte ist leer“, obwohl Material darauf liegen konnte. War nur ein versteckter Kameraordner nicht lesbar, fiel es gar nicht auf, und die Karte konnte als formatierbar gelten. Formatiere eine Karte, die als leer gemeldet wurde, erst, wenn du im Finder nachgesehen hast.
+- **Halbe Proxies auf dem NAS.** Bis 1.27.0 kam ein unvollständiger Proxy mit aufs NAS. Der gute lag später mit „_02“ oder „_03“ daneben, und der Tag galt als fertig. Kameradateien waren nicht betroffen. Liegen auf deinem NAS Proxies mit Nummer, sieh nach, welcher ganz ist. Die höchste Nummer ist nicht immer die richtige. 1.28.0 räumt alte Dateien dort nicht auf.
+- **Skripte am Ende des Drehtags** bekamen immer „success“, auch wenn Karten fehlten. Meldet dir ein eigenes Skript, dass alles gesichert ist, verlass dich nicht auf Meldungen aus älteren Versionen.
+- **„Ohne Projekt“ (früher Easy Mode) gibt es nicht mehr.** Aufträge, die noch in der Queue stehen, laufen zu Ende. War „Ohne Projekt“ beim Update aktiv, kopiert die App keine Karte von selbst, bis du ein Projekt wählst oder eine Karte von Hand startest. Die Fotoauswahl gibt es jetzt in jedem Projekt.
+- **Sprache:** Die App folgt jetzt der Sprache deines Macs. Steht er nicht auf Deutsch, ist sie nach dem Update englisch. Zurückstellen: Settings → General → Language.
+- **Deine Abläufe laufen unverändert weiter.** Sie gelten als global und stehen jetzt in den Projekteinstellungen unter „Abläufe“.
 
 ## Neu
 
-- **Bildsequenzen als ein Clip:** Die Bilder einer ARRIRAW- oder CinemaDNG-Aufnahme sind in „Medien“, in der Zählung, bei Notizen und in Berichten, ALE und CSV ein Clip. Kopiert, geprüft und im MHL versiegelt wird weiter jedes einzelne Bild. Eine Sequenz ist nie grüner als ihr schlechtestes Bild, zum Beispiel „3 von 2400 Bildern beschädigt“. Fotos im DNG-Format bleiben einzelne Dateien.
-- **Ein Proxy je ARRIRAW-Clip** über das ARRI Reference Tool. Ist er kürzer als der Clip, wird er verworfen.
-- **„Update verfügbar“:** Gibt es eine neuere Version, steht das oben auf der Hauptseite, mit „Ansehen“ und einem Kreuz. Solange die App kopiert, prüft, hochlädt oder Proxies und Dailies erzeugt, bleibt der Hinweis weg. Nach dem Kreuz kommt er erst bei der nächsten Version wieder.
-- **Selbst nachsehen:** „Hilfe“ → „Nach Updates suchen…“. Abschalten lässt sich der Hinweis unter Preferences → Allgemein → „Updates“. Die App fragt höchstens einmal am Tag bei GitHub nach, lädt und installiert nichts und überträgt nichts über Projekte oder Karten.
+### Abläufe aus Bausteinen
+
+- **Eigener Reiter:** Projekteinstellungen → „Abläufe“. Links stehen deine Abläufe, du legst beliebig viele an. Jeder hat Reihen von oben nach unten, was nebeneinander steht, läuft gleichzeitig. Bausteine setzt du mit Ziehen oder mit Klick ein. Fehlt etwas davor, sagt der Baustein es und setzt es auf Klick ein.
+- **Dieses Projekt oder alle:** Ein neuer Ablauf gehört dem offenen Projekt. Unter „Gilt für“ machst du ihn global. Die globalen stehen gesammelt in den Preferences unter „Abläufe“. Global heißt nur, dass er überall zur Wahl steht. Er startet erst, wo du ihn zuweist.
+- **Wann er startet:** nach jeder Karte, mit „Drehtag abschließen“, täglich zu einer Uhrzeit oder von Hand. Unter „Medien“ startest du ihn auch für Clips, die schon kopiert sind. Die Karte brauchst du dafür nicht.
+- **Bericht per E-Mail:** schickt Prüfzertifikat, Kontaktbogen oder Tagesübersicht als PDF. Das Konto trägst du einmal unter Preferences → Mitteilungen → „E-Mail“ ein. Bei Google und iCloud brauchst du ein App-Passwort. Gesendet wird nur verschlüsselt.
+- **Standbilder:** ein Bild oder drei je Clip als JPEG. Anfang und Ende lässt der Baustein aus, üblich sind 5 und 3 Sekunden. Auf Wunsch zeigt das erste Bild die Klappe.
+- **Warten:** bis zu einer Uhrzeit, eine Dauer, bis ein Laufwerk da ist oder bis keine Karte mehr kopiert wird.
+- **Shuttle freigeben:** liest jede Datei auf Shuttle und NAS neu und vergleicht sie. „kann geleert werden“ steht nur da, wenn danach zwei geprüfte Kopien auf zwei Laufwerken übrig bleiben. Von erzeugten Proxies und Dailies darf auf dem NAS eine andere, vollständige Fassung liegen, zum Beispiel mit Ton. Dann steht das dabei. Gelöscht wird nichts.
+- **Sortieren für den Schnitt:** kopiert Dailies, sonst Proxies, in Ordner je Szene oder je Kamera.
+- **Laufwerke auswerfen:** wirft am Ende die Shuttles aus, nach 60 Sekunden zum Abbrechen. Auf Wunsch schläft der Mac danach.
+- **QC-Hinweise** nennen auch Sprünge im Timecode und fehlenden Ton, mit einem Haken auch deine Kommentare aus „Medien“.
+- **Eigene Gruppen:** Bausteine, die du oft zusammen brauchst, sicherst du als Gruppe und setzt sie wie einen ein.
+- **Beim Lauf** siehst du an jedem Baustein, ob er wartet, läuft, fertig ist oder nicht geklappt hat. Du startest ihn neu oder überspringst ihn für heute.
+- **Probelauf** nennt auch die Dauer, sobald sie auf diesem Mac gemessen wurde.
+
+### Englische Oberfläche
+
+- Alle Fenster, Meldungen, Berichte und PDFs gibt es auf Deutsch und Englisch. Umstellen: Preferences → Allgemein → „Sprache“, danach „Neu starten“. Der Knopf ist aus, solange etwas läuft.
+- Namen von Ordnern und Dateien bleiben in beiden Sprachen gleich. Ein Projekt lässt sich in beiden öffnen. Der Workflow-Plan behält seine eigene Sprachwahl.
+- Kommandozeile, Handbuch und Release Notes bleiben deutsch.
+
+### Skripte
+
+- **Testen** zeigt die Ausgabe laufend, mit erfundenen Angaben oder denen einer schon kopierten Karte. Das Skript läuft dabei wirklich.
+- **Protokoll:** die letzten 50 Läufe mit Ausgabe, auch aus Abläufen.
+- **„Neu aus Beispiel“:** fünf fertige Skripte zum Anpassen.
+- **Argumente und Zeitgrenze** stellst du je Skript ein. Häufige Fehler stehen in Klartext da, zum Beispiel, dass die Datei als RTF gesichert ist.
+- **Originale im Blick:** Vor und nach jedem Skript vergleicht die App Größe und Änderungszeit der Originale. Fehlt danach etwas oder ist es anders, meldet sie es rot, und die Kopie zählt erst wieder nach einer Prüfung.
+- **„Läuft“** im Ablauf: immer, nur wenn davor alles geklappt hat, oder nur wenn davor etwas nicht geklappt hat.
+- **Werte:** Ein Skript gibt Werte an spätere Skripte, Mitteilungen und Mails weiter.
+- **Von außen starten:** Ein Link startet einen Ablauf, zum Beispiel vom Stream Deck, wenn du es beim Ablauf erlaubst. Sonst ist das aus, weil auch eine Webseite einen Link öffnen kann.
+- **Kommandozeile:** `gutenbackup-cli run --json` gibt das Ergebnis als JSON aus.
+
+### Projekteinstellungen mit Schaltern
+
+- **„Drehtage verwenden“**, **„Dateifilter verwenden“** und **„Berichte erstellen“**. Aus heißt: Die Funktion wirkt nicht, deine Eingaben bleiben gespeichert. Bestehende Projekte verhalten sich wie vorher.
+- **Ohne Drehtage** steht in neuen Ordner- und Dateinamen kein Drehtag, und aus „Drehtag abschließen“ wird „Projekt abschließen“. Liegen im Projekt schon Karten mehrerer Drehtage, bleibt es beim Abschließen je Tag, damit keine übersehen wird.
+- **Shuttle-Rotation und ARRI** zeigen ihre Einzelheiten nur, wenn sie an sind. Aktive Kamera, Roll und Clip-Zähler stehen jetzt bei „Kameras & Ton“.
+- **„Fotos…“** steht in jedem Projekt auf der Karte der Quelle, sobald Fotos darauf sind: ansehen, bewerten, auswählen, nach RAW und JPEG trennen.
 
 ## Korrekturen
 
-- **Drehtag-Ende:** Fehlt auf einem angeschlossenen Shuttle der Projektordner, wird die Karte als fehlend genannt, und der Tag bleibt offen.
-- **Upload in einen Ordner:** Es steht „Im Ordner ✓“ statt „Hochgeladen ✓“ da, mit dem Hinweis, dass erst das Programm der Cloud hochlädt.
-- **Ton** sitzt bei 23,976 und 29,97 Bildern/s den ganzen Tag bildgenau.
-- **Überwachte Ordner:** Starten zwei in derselben Sekunde, bekommt jeder eine eigene Roll. Bisher teilten sich gleichnamige Clips die Notizen, und ein Daily konnte ohne Hinweis fehlen.
-- **Halbe Clips:** Nach einem Abbruch konnte der Anfang eines Clips als versteckte Datei für immer auf dem Shuttle bleiben. Jetzt entfernt ihn die App, sobald der ganze Clip geprüft auf demselben Ziel liegt. Sie vergleicht dafür jedes Byte. Was abweicht oder nicht lesbar ist, bleibt liegen, und bei „Nur Dateigröße“ entfernt sie nichts.
-- **Proxies beim Drehtag** zählen nur noch, wenn sie vollständig sind und ihre Länge zum Clip passt, bei Bildsequenzen auch die Zahl der Bilder. Einen unvollständigen nennt die App mit Pfad und löscht ihn nicht.
-- **Neue Proxies** bekommen ihren Namen erst, wenn sie ganz auf dem Laufwerk liegen.
-- **Umbenennen und gleiche Namen:** Eine Bildsequenz bleibt zusammen und behält ihre Bildnummern, auch wenn sie wegen eines gleichen Namens „_02“ bekommt.
+- **Nicht lesbare Karte:** Überall steht „nicht lesbar, nicht formatieren“ statt „Karte ist leer“, auch wenn nur ein Ordner nicht lesbar ist.
+- **Proxies und NAS:** Ein unvollständiger Proxy bleibt auf dem Shuttle und wird genannt. „Alles auf dem NAS“ kommt erst, wenn er ganz ist. Liegt ein halber auf dem NAS, den GutenBackup geschrieben hat, nimmt der ganze seinen Platz ein, sobald er geprüft ist. Fremde oder veränderte Dateien und alles von der Kamera werden nie ersetzt.
+- **Uploads aus „Medien“,** „Standbilder“ und „Sortieren“ nehmen keine unvollständigen Proxies mehr.
+- **Skripte am Ende des Drehtags** bekommen nur noch „success“, wenn die Prüfung nichts Fehlendes gefunden hat.
+- **Beschädigte Kopien,** die während einer laufenden Prüfung gefunden werden, bleiben auch nach deren Ende vermerkt.
+- **Tagesabschluss:** Scheitert der Upload, kommt die Abschlussmitteilung trotzdem und nennt ihn zuerst.
+- **Offener Vortag:** Startet der Tagesabschluss von selbst und der Tag davor ist noch offen, sagt es eine Mitteilung.
+- **Bildsequenzen,** deren Bilder nur eine Nummer tragen, heißen auch dann wie ihr Ordner, wenn die Kopie dort beginnt. Bisher wurden ihre Proxies nicht erkannt und neu gerechnet.
+- **Hängende Schritte:** Proxies mit Ton, Standbilder und das Auslesen von Clips konnten unter hoher Last hängen bleiben, obwohl ein Hilfsprogramm schon fertig war. Das ist behoben.
+- **Ton:** Tondateien haben jetzt den richtigen Start- und End-Timecode in Clipliste, Berichten und Exporten, bildgenau und mit ihrer eigenen Bildrate. DaVinci Resolve 21.1.1 ordnet sie beim Import der Metadaten zu. Schon kopierter Ton behält in seinem Projekt den alten Timecode, bis er noch einmal kopiert wird.
 
 ## Tests
 
-- Voller automatischer Lauf: 1092 Tests, 1090 bestanden. Zwei Tests zu Skripten haben auf dem ausgelasteten Mac ihre Zeitgrenze überschritten. Einzeln wiederholt bestanden beide dreimal.
-- Alle 17 festen Störfälle mit Test-Images bestanden, zum Beispiel Karte gezogen, Shuttle ausgefallen, Programm abgeschossen, NAS weg oder voll.
-- Ganzer Drehtag mit dieser Version in Testordnern und auf Test-Images: alle Dateien per SHA-256 auf jedem Laufwerk gleich.
-- Mit echter SD-Karte, zwei Shuttles, NAS (auch 50 GB mit Abbruch) und Google Drive lief ein ganzer Drehtag kurz vor dem Zusammenführen dieser Version: alle Dateien gleich.
+- **Voller Lauf am endgültigen Stand:** alle 1455 Tests bestanden.
+- **Ganzer Drehtag ohne Klicks** in Testordnern und auf Disk-Images: drei Karten auf zwei Shuttles und NAS, mit Ton, Proxies und Dailies. Alle 16 Originale sind auf beiden Shuttles und dem NAS gleich, per SHA-256 verglichen. Ein auf dem NAS beschädigter Proxy verhindert die Freigabe, eine geänderte Datei auf dem Shuttle hebt sie auf.
+- **Störfälle auf Disk-Images:** alle 17 festen Fälle bestanden, dazu Bildsequenzen mit drei Abläufen und ein zufälliger. Sechs davon liefen nach den ersten Korrekturen noch einmal. Die letzten Korrekturen betreffen „Shuttle freigeben“ und das Warten auf Hilfsprogramme, dafür liefen die Störfälle nicht noch einmal.
+- **Ton:** 162 erzeugte Tondateien haben in Resolve 21.1.1 denselben Timecode wie in GutenBackup.
+- **DMG:** Abbild und Signatur geprüft. Die App startet auf Deutsch und Englisch.
+
+Nicht geprüft sind echte Karten, Shuttles und NAS mit dieser Version, Aussehen und Bedienung der Fenster und ein echter Tonrecorder. BRAW ist nicht mit einem Clip aus einer echten Kamera geprüft.
+
+- Kabel von Hand gezogen, mit 1.27.0 und nicht mit dieser Version: eine SD-Karte beim Kopieren, ein Shuttle beim Kopieren und eines beim Prüfen. Keine Karte wurde zu früh freigegeben, nach dem Fortsetzen waren alle Clips gleich.
 
 ## Installation und Update
 
@@ -113,16 +157,33 @@ Neu in 1.27.0:
 - Haben zwei Clips denselben Namen, aber verschiedene Bildnummern, und landen ohne „Dateien umbenennen“ im selben Ordner, hält die App sie für einen Clip. Alle Bilder bleiben erhalten. Mit einem Ordner je Roll passiert das nicht.
 - Kopierst du aus einer CinemaDNG-Aufnahme nur ein einzelnes oder wenige Bilder mit „Dateien umbenennen“, gelten sie als Fotos und verlieren die Bildnummer. Das kann auch bei überwachten Ordnern passieren.
 - Dailies, die nur aus Bildsequenzen bestehen, gelten mit „Originale kopieren“ als fertig, sobald der Bericht des Tages da ist, auch wenn danach noch eine Karte dazukam.
-- Ein unvollständiger Proxy kann auf dem NAS unter dem richtigen Namen liegen bleiben, der neue liegt dann mit Nummer daneben, zum Beispiel „_02“. Die App nennt beim Abschließen auch immer nur eine kaputte Kopie. Nennt sie eine, lösche den Proxy auf allen Shuttles und auf dem NAS und schließe den Drehtag dann neu ab.
 - Ein Proxy gilt als fertig, wenn er auf einem der Laufwerke vollständig ist, nicht auf jedem.
-- Startest du aus „Medien“ einen Ablauf mit Upload, aber ohne den Schritt „Proxies“, geht ein vorhandener Proxy ungeprüft mit, auch ein unvollständiger. Der Tagesabschluss erkennt ihn.
 - Während die App nach halben Clips sucht, steht bei der Karte weiter „MHL-Siegel schreiben“. Liegt auf dem Ziel ein halber Clip, der zu nichts passt, kann das bei jeder Karte mit Bildsequenzen bis zu zwei Minuten dauern.
+
+Neu in 1.28.0:
+- Ein unvollständiger Proxy auf dem Shuttle bleibt liegen, bis du ihn löschst. Erst dann erzeugt die App ihn neu.
+- Wurde eine Karte an einem anderen Mac kopiert, hält die App einen unvollständigen Proxy der Kamera für einen selbst erzeugten. Er bleibt auf dem Shuttle und wird genannt.
+- Ist die Clipliste oder ein Kartenstand nicht lesbar, ersetzt die App auf dem NAS nichts. Ein ganzer Proxy kommt dann als „_02“ neben den unvollständigen.
+- „Shuttle freigeben“ prüft immer alle Shuttles des Projekts der Reihe nach. Gibst du eines davon voll weiter, kann auch dieses als „kann geleert werden“ dastehen. Lass den Baustein dann aus.
+- „Shuttle freigeben“ lässt eine andere Fassung nur bei Proxies und Dailies gelten, die die App auf diesem Mac selbst erzeugt und aufs NAS gebracht hat. Alles andere muss gleich sein, auch Proxies der Kamera und von Hand geänderte Listen. Haben zwei Karten Clips mit demselben Namen, gilt es nur für Proxies im Ordner ihrer Karte. Sonst bleibt das Shuttle behalten.
+- Ein zum Leeren freigegebenes Shuttle, das nicht angeschlossen ist, hält den Drehtag offen: Die App weiß nicht, ob es schon leer ist. Beginnst du die Liste der freigegebenen Shuttles neu, vergisst sie das.
+- Nach einem Neustart prüft die App eine ältere Freigabe nicht mehr von selbst nach. Lass das Shuttle vor dem Leeren noch einmal prüfen, wenn du die App dazwischen beendet hast.
+- Antwortet ein Laufwerk nicht, gilt „kann geleert werden“ solange nicht. Hilft neu verbinden nicht, starte die App neu.
+- Nimmt das NAS schon jede Karte beim Kopieren mit und bekommt ein Proxy danach erst seinen Ton, kann auf dem NAS der ohne Ton bleiben.
+- Nennt eine Tondatei keine Bildrate, zählt die App mit 25 Bildern/s.
+- Ein Proxy mit „_02“, den eine ältere Version aufs NAS gelegt hat, bleibt dort liegen.
+- Der Probelauf nennt einen einzelnen nicht lesbaren Ordner nicht, das Kopieren schon.
+- Ändert ein Skript eine Datei und lässt Größe und Änderungszeit gleich, fällt das erst bei einer Prüfung auf. Andere Ordner und Karten beobachtet die App nicht.
+- Schaltest du „Drehtage verwenden“ mitten im Projekt um, rechnet die App manche Proxies neu. Ersetzt wird nichts.
+- Ohne Drehtage legt die App Ton nur an, wenn Bild und Ton höchstens zwölf Stunden auseinander geschrieben wurden. Was sie auslässt, nennt sie.
+- Abläufe und Uhrzeiten laufen nur, solange die App und das Projekt offen sind. „Warten“ hält den Mac nicht wach.
+- Öffnest du ein Projekt danach in 1.27.0 oder älter, fehlen dort die neuen Bausteine, und was darunter steht, läuft nicht. Die neuen Schalter gelten dort als an. Sicherst du den Ablauf dort, gehen „Läuft“ und die Argumente verloren.
+- Schon gespeicherte Meldungen und deine eigenen Namen bleiben in der Sprache, in der sie entstanden sind.
 
 Im Drehtag-Test gefunden, noch nicht behoben:
 - Neu gerenderte Dailies liegen auf dem NAS als „_02“ neben den alten. Sind sie genau gleich groß, bleiben ohne Hinweis die alten.
-- „Drehtag abschließen“ per Uhrzeit holt einen offenen Vortag nicht nach, wenn der neue Tag schon Karten hat. Schließe ihn dann von Hand ab.
+- „Drehtag abschließen“ per Uhrzeit holt einen offenen Vortag nicht nach, wenn der neue Tag schon Karten hat. Eine Mitteilung sagt es, schließe ihn dann von Hand ab.
 - Karten aus überwachten Ordnern heißen „WF_“ und die Uhrzeit und passen deshalb zu keiner Roll im Bericht.
-- Tondateien mit 23,976 Bildern/s stehen mit falschem Timecode in der Liste und in der ALE.
 - Der Take auf Klappen wird oft nicht gelesen.
 - Wird eine Datei auf dem NAS nach der Prüfung bei gleicher Größe beschädigt, merkt das erst eine gründliche Prüfung.
 - Ziele außerhalb von „/Volumes“, zum Beispiel über eine Verknüpfung im Benutzerordner, gelten getrennt als „fehlt“ statt „nicht angeschlossen“. Dasselbe gilt für ein anderes Laufwerk mit gleichem Namen.
@@ -131,16 +192,29 @@ Im Drehtag-Test gefunden, noch nicht behoben:
 ## Noch offen
 
 Das ist noch nicht oder nicht vollständig geprüft:
-- Was in 1.27.0 neu ist, von Hand in der App: der Hinweis „Update verfügbar“, die Meldungen zu unvollständigen Proxies und die Texte zum Upload in einen Ordner.
-- Echtes ARRIRAW und CinemaDNG und ein echter Lauf des ARRI Reference Tools.
-- Die fertige 1.27.0 mit echten Karten, Shuttles und NAS.
-- Einzelne Karten entfernen, die Rückfragen beim Löschen und der Hinweis auf einen nicht lesbaren Kartenstand (seit 1.26.0), von Hand in der App.
-- Die Oberfläche seit 1.25.0 von Hand: Fenster der Menüleiste, Sätze zum Formatieren, der gelbe Hinweis bei einem später hinzugefügten Shuttle, „Ignorieren“ und „Als verloren abhaken“.
-- Ein echtes Kabel beim Schreiben ziehen. Geprüft ist das Auswerfen per Software.
-- Abgebrochene Verbindung und volles NAS mit einem echten NAS.
-- GoPro-Karten aus einer echten Kamera.
-- Uploads zu S3, Frame.io und MASV und das automatische Auswerfen einer echten Karte.
-- Export und ALE in Resolve oder Avid einlesen, echte Berichte von Script und Ton und eine echte Klappe.
+- Die fertige 1.28.0 mit echten Karten, Shuttles und NAS.
+- Der Knopf „Nachholen“, nachdem ein Shuttle wirklich abgezogen wurde.
+- ALE in Resolve oder Avid einlesen. Die Timelines (FCPXML) ließen sich am 2. Januar 2027 in Resolve importieren.
+- Echte Berichte von Script und Ton (ZoeLog, ScriptE, Tonrecorder) und eine echte Klappe.
+- Drehtag von Hand abschließen mit echten Laufwerken, das Verbinden mit dem NAS und die eine Frage von macOS zum Schlüsselbund.
+- Die Verbindung zum NAS bricht beim Kopieren ab, oder es ist voll. Mit echtem NAS ist nur geprüft, dass die App nach einem Absturz fortsetzt.
 - Proxies mit eigener Bitrate aus echtem Kameramaterial, in H.264 und bei fertigen Dailies.
-- „Skript hinzufügen…“ mit der Dateiauswahl und das Einfügen des Skript-Schritts im Ablauf-Editor.
-- Log-Umrechnung mit weiteren Kameras und ein Drehtagwechsel über eine echte Nacht.
+- „Skript hinzufügen…“ mit der Dateiauswahl.
+- Uploads zu S3, Frame.io und MASV und das automatische Auswerfen einer echten Karte.
+- Alles, was schon bei 1.21.0 offen war: Log-Umrechnung mit weiteren Kameras, ein Drehtagwechsel über eine echte Nacht und echte GoPro-Karten.
+- „Vorlagen“ unter „Ordner & Namen“ sichern und laden, „Offline“ statt „Geprüft ✓“ bei getrenntem NAS und die GoPro-Vorschau bei vorhandenem GoPro-Ordner.
+
+Neu in 1.27.0:
+- Echtes ARRIRAW und CinemaDNG und ein echter Lauf des ARRI Reference Tools.
+- Der Hinweis „Update verfügbar“: „Ansehen“, das Kreuz, „Nach Updates suchen…“ und der Schalter in den Preferences.
+- Die Meldungen zu unvollständigen Proxies beim Tagesabschluss und die neuen Texte zum Upload in einen Ordner.
+
+Neu in 1.28.0:
+- Die neue Seite „Abläufe“: Bausteine ziehen und anklicken, Gruppen, neu starten, für heute überspringen.
+- Eine echte Mail, Standbilder mit echter Klappe, „Shuttle freigeben“ und „Laufwerke auswerfen“ mit echten Laufwerken, der Ruhezustand danach.
+- Auf Englisch: ob Texte in den Fenstern abgeschnitten werden, und „Neu starten“ nach dem Umstellen der Sprache.
+- Skripte testen und ein Ablauf, der über einen Link startet.
+- Der Hinweis bei einer nicht lesbaren Karte und bei unvollständigen Proxies auf dem Weg zum NAS.
+- Die neuen Schalter in den Projekteinstellungen und „Fotos…“ im Projekt.
+
+Seit 1.26.0: das Entfernen einzelner Karten, die Rückfragen beim Löschen und der Hinweis auf einen nicht lesbaren Kartenstand. Sie sind gebaut, aber nicht in der App durchgespielt.

@@ -8,7 +8,7 @@ GutenBackup sichert Kameramaterial am Mac: Karten auf mehrere Laufwerke kopieren
 
 Die aktuelle Version liegt unter [Releases](../../releases). Lade dort die Datei `GutenBackup-….dmg`.
 
-Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [Benutzerhandbuch (PDF)](GutenBackup-1.27.0-Benutzerhandbuch.pdf).
+Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [Benutzerhandbuch (PDF)](GutenBackup-1.28.0-Benutzerhandbuch.pdf).
 
 ## Was die App kann
 
@@ -22,7 +22,9 @@ Wie du damit arbeitest, von der ersten Karte bis zum Tagesabschluss, steht im [B
 - ARRIRAW- und CinemaDNG-Aufnahmen als einen Clip führen
 - Proxies und Dailies erzeugen, auf Wunsch mit LUT und Burn-ins
 - Reports als PDF und CSV
-- Abläufe, die nach jeder Karte oder am Ende des Drehtags von selbst laufen
+- Abläufe aus Bausteinen, die nach jeder Karte, am Ende des Drehtags oder zu einer Uhrzeit laufen
+- Eigene Skripte in Abläufen
+- Oberfläche auf Deutsch und Englisch
 
 Was noch nicht geht oder ungeprüft ist, steht in den [Release Notes](Release%20Notes.md) unter „Bekannt“ und „Noch offen“.
 
@@ -43,7 +45,7 @@ Was noch nicht geht oder ungeprüft ist, steht in den [Release Notes](Release%20
 Ob deine Datei vollständig ist, zeigt die Prüfsumme in den Release Notes:
 
 ```
-shasum -a 256 ~/Downloads/GutenBackup-1.27.0.dmg
+shasum -a 256 ~/Downloads/GutenBackup-1.28.0.dmg
 ```
 
 ## Nutzungsbedingungen
